@@ -1,0 +1,32 @@
+Reproduction of persistent-primary-credit v1.0, 19 December 2026
+Python 3.12.14. The offline run used -E -B -S with no site packages or saved result files.
+The source run rebuilt three extracts from the archived Board downloads using openpyxl 3.1.5.
+All three files matched byte for byte. A fresh fit using NumPy 2.3.5 and SciPy 1.18.1 reproduced witness.csv.
+XeLaTeX rebuilt all 13 pages from paper.tex. All pages rendered identically at 108 dpi.
+
+Five-close test: 10319 histories and 829 disclosure classes.
+Checked 41626 draw rows and 198 weeks, 4236 witness changes.
+Spell counts: {'pure': 18060, 'mixed': 57, 'late': 3}
+Delete-one minimum share gap 93 2156 2013 8.7235
+Delete-one minimum share gap 181 2156 2013 4.8036
+Delete-one minimum share gap 183 2156 2013 4.7897
+Delete-one minimum share gap 366 2156 2013 -0.9239
+366 closes: removal of unit 1035 reverses the dollar-day comparison.
+Exact ledger and interval checks passed.
+5 result tables reproduced byte for byte.
+
+SHA-256 of the data, programs and results
+24269244585cb8c5f77cf92706d663f93d9fc96bd85b2f7c784678a97eb5a92c  analysis.py
+1645e8d43b3ca35b7ef4c4686d985c9ba8fd3eb194ea163f70bf77024c83a993  data/advances.csv
+f3190aa3a1bbdbdc59475dd766af681c9e5cd94c1758042e19503c1488c1234f  data/h41.csv
+fadd91af922a1ad972795d6ac76c8cb2c581f51c810c7f22053d65f2dc77e362  data/vintage.csv
+9406cf9432dd3479c9d91f7a2c5a724b8cc75b2f7ce28ffafcc459bfe8a7e1a1  data/witness.csv
+883d10c830d8be8ec79d7c1af77b59bd06f4247eb0d764062f09c12b7fac7eb9  extract.py
+8dfb53755b2a481e0589dba1e523771641c2edf2bf0000bf6c0795b42cadabb8  fit.py
+a3c8c02f84f4c1350cd8249301888c394a739b381a618380d96900aaf07c012c  ledger.py
+38e6eda178eefea9badc9dcba0e338e8f8ddbec7e72159bf2b307f8f23c351d7  replicate.py
+7069b05c92149198af90e5d65f537406988bac71f876b517e3a6e024f9028878  results/deletions.csv
+040f6edf9bc44cf987a5e09091f82aee67419652f40711256b4b41937b3ef6e6  results/periods.csv
+35ac906cd36c2fda3c821addebd6bd8963f090f5d286e4d0c12bb7070fe3d857  results/persistence.csv
+59e8ee15e4fd494e2145e6e5feff2798beab1d7cc6ff893ea74e7d9070a48416  results/pooled.csv
+44fbc45a48ae8661df2fc6d2cadc94ecdbd749ddace976f32909c0f9b4269b9e  results/units.csv
