@@ -38,7 +38,7 @@
 \noindent\textbf{Abstract.}
 Average primary credit outstanding at the Federal Reserve more than quadrupled from 2021 to 2022. How much of the increase was continuously present at the same borrowers? For each borrower we take the smallest closing balance over the preceding 93 calendar dates including today, a window longer than any single advance in the comparison. This component accounted for at least 37.43\% of credit in 2021 and at most 12.76\% in 2022. Its increase could account for at most 5.01\% of the increase in total credit. These bounds allow undisclosed partial repayments. We construct simultaneous extreme balance paths from loan records alone, then use weekly balance sheets to bound how far balances could fall between draws. Removing any one borrower identifier leaves a share gap of at least 8.72 percentage points. The increase in the amount present for 366 closes, in contrast, reverses when one identifier is removed. At 93 closes the wedge between persistence at the facility and persistence at the same borrowers widened.
 
-\section{The same balance on different books}
+\section{Persistence of primary credit by borrower}
 
 Suppose a bank borrows \$100 million for eight weeks and pays it back on the day a second bank draws the same amount for eight weeks. The facility has supplied \$100 million for sixteen weeks. Neither borrower has carried that balance for three months. Change just one field on the second advance, the identity of the borrower, and the conclusion reverses. The amount outstanding and the distribution of contract terms are identical.
 
@@ -60,7 +60,7 @@ It is positive exactly when the borrowers do not all reach their minima together
 
 The Federal Reserve made primary credit available for terms up to 90 days in March 2020 \cite{terms}. Actual dates matter. The files include advances spanning 91 and 92 calendar days. The 93-close test puts even the longest ordinary advance on the short side of the threshold. Both the one-day balance and the persistence tests use closing dates, counting a draw on its start date and removing it on its final payment date.
 
-\subsection*{Why the loan file leaves the question open}
+\subsection*{Limits of loan-level disclosures}
 
 An institution can partially prepay a multi-day advance \cite{faq}. The public file reports the initial principal, the final payment date and the borrower's total balance on dates when it takes out credit \cite{data}. In 2022 alone, on 170 distinct borrower-dates inside uninterrupted spells of primary credit alone, carrying each open row at its original amount would exceed the published total. This prevents a literal reading of original principal as daily exposure. A small difference in total dollar-days can also make a large difference to a rolling minimum. One low close can enter 93 consecutive windows.
 
@@ -68,7 +68,7 @@ We use the other dates on a borrower's loan records twice. First, when a later d
 
 Roberts \cite{survey} studies borrowing behavior following the 2020 terms change. Armantier, Cipriani and Sarkar \cite{stigma} measure stigma using the cost of alternative borrowing. Our question is how much funding was continuously in place across contracts, conditional on the public accounts. No comparison with the cost of outside funding enters the calculation. We do not infer that the measured balances were essential for survival or that the borrowers were rolling loans for regulatory reasons.
 
-\section{What is identified by draw records?}\label{sec:draw}
+\section{Identification from borrowing records}\label{sec:draw}
 
 Fix one borrower and one currency unit, a cent. A row $j$ has initial principal $p_j$, draw date $d_j$ and recorded repayment date $e_j>d_j$. The latter is the first close with zero remaining. On $[d_j,e_j)$ its balance is an integer, starts at $p_j$, stays positive and can only fall. The calendar of possible reductions is common to all loans and contains all draws and final repayments. In the main specification it includes every weekday, even a weekday holiday. On other dates we carry the last close forward. This allows more opportunities to repay than a calendar that excludes holidays.
 
@@ -100,7 +100,7 @@ For the other direction fix two consecutive anchors $r<t$. At every intervening 
 
 For primary-only records the two paths therefore give exact extrema for every increasing function of the daily balances, including a sum of rolling minima. This does not give sharp bounds on a share whose denominator also varies. Moreover, a weekly total across borrowers can rule out either extreme. We next exploit this coupling.
 
-\section{What a weekly balance sheet says about a single day}\label{sec:weekly}
+\section{Daily balances from weekly balance sheets}\label{sec:weekly}
 
 Consider a hypothetical \$10 million reduction today. If the borrower does not draw again this week and its upper path is flat, every remaining close also lies at least \$10 million below that path. A week with only \$15 million-days of room below the upper paths can accommodate such a reduction on its last day, but not on its first. Expirations and new draws change this calculation. So does any shortfall already forced by another disclosure.
 
@@ -131,7 +131,7 @@ The sum of the left side over all of $G$ is at most $D_G$. For an arbitrary cand
 $\max_{0\le k\le n}\{\sum_{j=1}^k v_{(j)}-kx\}$, using zero for the empty sum. Enforcing its bound for each positive $k$ gives \eqref{sort}.
 \end{proof}
 
-\subsection*{The three restrictions in a release}
+\subsection*{Joint restrictions in weekly disclosures}
 
 In the H.4.1 release \cite{h41,table} let $w$ be a Wednesday, $R_w$ its reported primary credit level and $M_w$ the average for the seven closes from Thursday through $w$. We allow each published number an absolute error $E$ of half a million dollars, converted to cents. With $G_w=\{w-6,\ldots,w\}$ use
 \begin{align*}
@@ -141,7 +141,7 @@ In the H.4.1 release \cite{h41,table} let $w$ be a Wednesday, $R_w$ its reported
 \end{align*}
 The third bound removes an unusually large Wednesday balance from the weekly total. We use all three separately. Adding their allowances would count some days twice.
 
-\subsection*{How long a shortfall must last}
+\subsection*{Minimum duration of a balance shortfall}
 
 The upper end of the Wednesday disclosure implies $z_w\ge V_w-R_w-E$. To carry this information forward one day let $f_{i,s}$ be new principal drawn on day $s$ and set
 \[
@@ -205,7 +205,7 @@ $[P_h^-/T^+,P_h^+/T^-]$, intersected with $[0,1]$. One can also bound the contri
 \end{equation}
 No independence assumption about rounding errors, borrowers or weeks is involved.
 
-\section{How much of the increase stayed in place?}
+\section{Persistent share of the increase in borrowing}
 
 Table~\ref{tab:p} reports the bounds before and after using H.4.1. The draw records alone force at least \$39.09 billion in dollar-days of 93-close funding in 2021. Weekly data lift that floor to \$102.04 billion in dollar-days. The difference comes from restricting how far the balance could have fallen on quiet days, including days without a new loan anywhere in the borrower's file.
 
@@ -252,7 +252,7 @@ At least 94.99\% of the net increase therefore came from funding above the borro
 
 In the 29 weeks of 2024 the lower share bound of 16.81\% again exceeds the 2022 upper bound. The shorter period and different calendar months make this a separate comparison. We do not fill in the missing crisis weeks or infer the time at which the change took place.
 
-\subsection*{When pooling changes the conclusion}
+\subsection*{Effects of pooling borrower balances}
 
 Figure~\ref{fig:pool} compares the same dollars with and without the requirement that the balance stay at the same borrower. At 93 closes the lower bound for the 2022 facility-wide minimum exceeds the 2021 upper bound by over \$71 billion in dollar-days. The timing gap itself must have risen. From the unrounded endpoints we obtain
 \[
@@ -290,7 +290,7 @@ This is an accounting effect. It would occur even if each institution's borrowin
 
 At 181 closes even the pooled amount falls, from at least 197.09 to at most 164.84 billion dollar-days. Allowing partial repayments on weekends lowers the 2021 floor to 170.85, still above the 2022 ceiling. The increase in persistence visible in the pooled balance over roughly one quarter disappears when the window doubles.
 
-\subsection*{Two changes of direction in amounts}
+\subsection*{Reversals across persistence horizons}
 
 At 31 closes the amount at the same borrower rises by at least 156.18 billion dollar-days. At 181 closes it falls by at least 0.347 billion, a small separation that also has the same sign for every integer horizon from 180 through 186. At 366 closes the amount rises again, by at least 5.52 billion. These are comparisons of nested parts of the balance. A unit counted at 366 closes also counts at 181. The change in the intermediate part $P_{181}-P_{366}$ must therefore be a decrease of more than 5.86 billion dollar-days.
 
@@ -298,7 +298,7 @@ The last increase is unusually concentrated. Only two identifiers have positive 
 
 \section{Sensitivity and replication}\label{sec:rep}
 
-\subsection*{Removing one borrower}
+\subsection*{Sensitivity to individual borrowers}
 
 Let $P_{h,i}^\pm$ denote identifier $i$'s contributions to the two bounds, and $T_i^\pm=P_{1,i}^\pm$. To omit $i$ from the estimand while retaining all information in the observed accounts, use
 \[
@@ -310,7 +310,7 @@ The numerators sum the bounds of the remaining borrowers. The left denominator s
 
 For each of the 2,156 identifiers with a positive stock upper bound in either reporting year, we subtract the right endpoint for 2022 from the left endpoint for 2021, omitting the same identifier in both years. The smallest difference at 93 closes is 8.7235 percentage points to four decimals. At 181 it is 4.8036 points. In each case the smallest certified difference follows removal of unit 2013. These are deterministic checks on concentration. They leave the observed behavior of all other borrowers in place.
 
-\subsection*{What depends on the calendar?}
+\subsection*{Sensitivity to the reporting calendar}
 
 Allow repayments on any calendar day. The 2021 lower share at 93 closes becomes 31.92\% rounded down, well above the 2022 upper share of 12.76\% rounded up. Alternatively, keep weekends fixed but double the tolerance on each disclosure to \$1 million, including in the denominator. The corresponding bounds are 37.01\% and 12.76\%. Finally, permitting zero in place of the last cent of each open row leaves the two baseline endpoints unchanged at the displayed precision.
 
@@ -327,8 +327,7 @@ The offline calculation uses the supplied extracts and this certificate. It also
 The central distinction is between sustained credit at the facility and funding that a given borrower maintained across successive contracts. In the 2022 expansion, average balances rose sharply and the facility maintained a larger 93-close floor. Only a small fraction of the net increase could have been present continuously at the same borrowers for that long. The disclosures answer this accounting question while leaving the purpose and cost of the borrowing open.
 
 \section*{Acknowledgment}
-
-The author set the research objective and requested reproducible calculations. Astra, an OpenAI Codex assistant, selected the question, assembled the public data, developed the arguments and software, carried out the computations and wrote the paper.
+I set the research objective and requested reproducible calculations. Astra, an AI assistant from OpenAI, selected the question, assembled the public data, developed the arguments and software, carried out the computations and wrote the paper.
 
 \begin{thebibliography}{9}
 \bibitem{stigma}
