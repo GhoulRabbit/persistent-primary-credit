@@ -33,7 +33,7 @@ footer{margin-top:2em;padding-top:1.2em;font-size:14px}summary{cursor:pointer;co
 <p class="meta">Zirun Nie &nbsp; · &nbsp; Qiuzhen College, Tsinghua University &nbsp; · &nbsp; 19 December 2026</p>
 <nav><a href="paper.pdf">Read the paper (PDF)</a><a href="https://github.com/GhoulRabbit/persistent-primary-credit/tree/v1.0">Version 1.0</a>
 <a href="https://github.com/GhoulRabbit/persistent-primary-credit/blob/v1.0/REPLICATION.md">Replication</a><a href="paper.tex">TeX source</a></nav></header>
-<h2>How much of the rise stayed at the same banks?</h2>
+<h2>Credit growth at continuing borrowers</h2><p>How much of the rise stayed at the same banks?</p>
 <p>One bank repays an advance as another takes out the same amount. Aggregate credit stays constant. How much of the balance would still look uninterrupted if we followed each borrower separately?</p>
 <p>We measure the lowest primary credit balance at each routing number across 93 consecutive closes, then sum those amounts. This is longer than any single ordinary loan in the comparison. Partial prepayments are allowed. The loan records yield simultaneous extreme paths, which the Federal Reserve’s H.4.1 releases help narrow.</p>
 <figure><b>Share outstanding for at least 93 closes at the same borrower</b>
@@ -42,9 +42,9 @@ footer{margin-top:2em;padding-top:1.2em;font-size:14px}summary{cursor:pointer;co
 <div class="row"><span>2024 part</span><div class="track" aria-hidden="true"><span style="margin-left:33.62%;width:25.26%"></span></div><span>16.81% – 29.44%</span></div>
 <figcaption>Each line shows an outer bound on a scale from 0% to 50%. The first two periods contain 52 reporting weeks each. The last period runs from 7 March through 25 September 2024.</figcaption></figure>
 <p>At most 5.01% of the net increase in credit from 2021 to 2022 came from growth in the 93-close component. Its share fell by at least 8.72 percentage points after any one identifier was removed. At 366 closes the dollar-day comparison changes direction if a single large borrower is left out.</p>
-<h2>Check the calculation</h2>
+<h2>Verification of the calculation</h2>
 <p>Run <code>python -B replicate.py rebuilt</code> in a copy of the <a href="https://github.com/GhoulRabbit/persistent-primary-credit/archive/refs/tags/v1.0.zip">versioned files</a> to verify a possible repayment history and rebuild <a href="https://github.com/GhoulRabbit/persistent-primary-credit/tree/v1.0/results">all five tables</a>. The <a href="REPRODUCED.txt">offline check</a> uses Python’s standard library. Source records are public through the <a href="https://www.federalreserve.gov/regreform/discount-window.htm">Board’s loan disclosures</a> and <a href="https://www.federalreserve.gov/datadownload/Choose.aspx?rel=H41">H.4.1 series</a>.</p>
-<section lang="zh-CN"><h2>美联储贴现窗口中有多少资金被持续借用？</h2><p>如果两家机构轮流借款，贴现窗口的总余额就可能连续多日维持在高位。把每家机构连续 93 个日终都保有的余额相加，持续借款占比在 2021 年至少为 37.43%，2022 年至多为 12.76%。逐一剔除任一借款编号后，降幅仍至少有 8.72 个百分点。</p></section>
+<section lang="zh-CN"><h2>美联储贴现窗口借款的持续性</h2><p>美联储贴现窗口中有多少资金被持续借用？</p><p>如果两家机构轮流借款，贴现窗口的总余额就可能连续多日维持在高位。把每家机构连续 93 个日终都保有的余额相加，持续借款占比在 2021 年至少为 37.43%，2022 年至多为 12.76%。逐一剔除任一借款编号后，降幅仍至少有 8.72 个百分点。</p></section>
 <details><summary>Cite this preprint</summary><p>Nie, Zirun (2026). <i>Persistent funding at the Federal Reserve discount window</i>. Version 1.0, Qiuzhen College, Tsinghua University. <a href="https://github.com/GhoulRabbit/persistent-primary-credit/tree/v1.0">Permanent version</a> · <a href="CITATION.cff">Citation file</a></p></details>
-<footer>The author set the research objective. Astra, an OpenAI Codex assistant, selected the question, assembled the public data, developed the arguments and software, ran the calculations and wrote the preprint. <a href="https://github.com/GhoulRabbit/persistent-primary-credit">Repository</a></footer>
+<footer>I set the research objective. Astra, an AI assistant from OpenAI, selected the question, assembled the public data, developed the arguments and software, ran the calculations and wrote the preprint. <a href="https://github.com/GhoulRabbit/persistent-primary-credit">Repository</a></footer>
 </main></body></html>
