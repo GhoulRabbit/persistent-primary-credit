@@ -255,6 +255,7 @@ def miniature():
     """Exhaustive five-close test of both path extrema, including tied exits."""
     from itertools import combinations_with_replacement as cmb
     from itertools import product
+    from small import test_projection
 
     count = 0
     signatures = 0
@@ -282,6 +283,7 @@ def miniature():
                     for j, (d, e, v, c) in enumerate(zip(starts, ends, p, totals))
                 ]
                 low, up, _ = bounds(loans)
+                test_projection(loans, low, up, ledgers)
                 for path, op in ((low, min), (up, max)):
                     b = tuple(path.get(s, 0) for s in range(5))
                     assert b in ledgers and b == tuple(map(op, zip(*ledgers)))

@@ -62,6 +62,7 @@ def build(cache, out):
         ]
     ]
     manifest = [["file", "url", "sha256", "observations"]]
+    districts = [["row", "lending_district"]]
     keys = {}
     for year in range(2019, 2025):
         for q in range(1, 5 if year < 2024 else 4):
@@ -95,6 +96,9 @@ def build(cache, out):
                     "Secondary Credit": "D",
                 }[kind.rstrip("*")]
                 key = keys.setdefault(aba, 1 + len(keys))
+                district = int(re.search(r"\((\d+)\)", x[4]).group(1))
+                assert 1 <= district <= 12
+                districts.append((f"{year}Q{q}-{j}", district))
                 ledger.append(
                     (
                         f"{year}Q{q}-{j}",
@@ -114,6 +118,7 @@ def build(cache, out):
                 (name, BASE + rel, hashlib.sha256(path.read_bytes()).hexdigest(), count)
             )
     write(out, "advances.csv", ledger)
+    write(out, "districts.csv", districts)
     p = pull(cache, H, "h41.zip")
     with zipfile.ZipFile(p) as f:
         xml = f.read("H41_data.xml").decode("utf8")

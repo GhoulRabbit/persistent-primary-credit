@@ -32,17 +32,19 @@
 {\fontsize{19bp}{23bp}\selectfont\bfseries Persistent funding at the Federal Reserve\\ discount window\par}
 \vspace{6pt}{\large Zirun Nie\par}
 {\small Qiuzhen College, Tsinghua University\par}
-\vspace{3pt}Version 1.0, 19 December 2026
+\vspace{3pt}Version 2.0, 27 December 2026
 \end{center}
 
 \noindent\textbf{Abstract.}
-Average primary credit outstanding at the Federal Reserve more than quadrupled from 2021 to 2022. How much of the increase was continuously present at the same borrowers? For each borrower we take the smallest closing balance over the preceding 93 calendar dates including today, a window longer than any single advance in the comparison. This component accounted for at least 37.43\% of credit in 2021 and at most 12.76\% in 2022. Its increase could account for at most 5.01\% of the increase in total credit. These bounds allow undisclosed partial repayments. We construct simultaneous extreme balance paths from loan records alone, then use weekly balance sheets to bound how far balances could fall between draws. Removing any one borrower identifier leaves a share gap of at least 8.72 percentage points. The increase in the amount present for 366 closes, in contrast, reverses when one identifier is removed. At 93 closes the wedge between persistence at the facility and persistence at the same borrowers widened.
+For every repayment history consistent with our model and the public accounts, the 2021--22 change in persistent primary credit at the Federal Reserve discount window switches sign exactly twice. As the required duration at the same borrower increases, the amount rises, falls and rises again. On the regular business-day calendar the transition bands are 98--160 and 223--338 daily closes. The change in the share switches sign once, at 374--433 closes. Mean balance age falls by 54 to 83 days. We determine the attainable signs at every duration under all subsets of 41 additional payment dates. At each ambiguous duration a one-cent transfer between loans can reverse the sign while preserving every district's daily totals. One fixed pair of histories with matching district totals disagrees at 108 amount horizons and 32 share horizons. The proof tracks the disjoint balance levels sustained from different starting dates.
 
 \section{Persistence of primary credit by borrower}
 
-Suppose a bank borrows \$100 million for eight weeks and pays it back on the day a second bank draws the same amount for eight weeks. The facility has supplied \$100 million for sixteen weeks. Neither borrower has carried that balance for three months. Change just one field on the second advance, the identity of the borrower, and the conclusion reverses. The amount outstanding and the distribution of contract terms are identical.
+Suppose a bank borrows \$100 million for eight weeks and pays it back on the day a second bank draws the same amount for eight weeks. For sixteen weeks the facility supplies \$100 million. Neither borrower carries that balance for three months. Change just the borrower's identity on the second advance and the conclusion reverses. The amount outstanding and the distribution of contract terms are identical.
 
-The distinction matters for the rise in discount window use documented by Lee and Sarkar \cite{rise}. Across the 52 Federal Reserve reporting weeks ending in 2021, primary credit averaged \$748 million. In the next 52 weeks it averaged \$3.133 billion. One way the balance could have grown is by borrowers repeatedly replacing maturing funds. Another is for more credit to pass through the facility in short bursts. These have different implications for how much funding an individual institution would have had to replace had its access ended.
+Primary credit at the Federal Reserve discount window averaged \$748 million over the 52 reporting weeks ending in 2021 and \$3.133 billion over the next 52. Lee and Sarkar \cite{rise} document the 2022 increase. They report that maturities of 16 to 90 days accounted for close to half the outstanding amount in the months they discuss. A contract's remaining maturity says how long it has to run. We study how long the borrower has already maintained the balance. A larger balance can reflect successive replacements of maturing funds by the same banks, or a series of short increases at different banks. These imply different amounts of funding that an individual institution would have had to replace had its access ended.
+
+We ask how much credit remained continuously present at each borrower. The duration matters. Requiring a week, half a year or a full year gives respectively an increase, a decrease and an increase. Those three observations leave open any number of additional reversals. We show that there are none. Our result allows uncertainty about when banks paid down outstanding principal, and the same inequalities work across all repayment calendars considered here.
 
 For an institution identified by its reported ABA routing number, let $b_{it}$ be outstanding primary credit at the close of calendar day $t$. Write $W_t(h)=\{t-h+1,\ldots,t\}$ and $B_t=\sum_i b_{it}$. Over a set $Y$ of closing dates define
 \begin{equation}\label{metrics}
@@ -60,17 +62,21 @@ It is positive exactly when the borrowers do not all reach their minima together
 
 The Federal Reserve made primary credit available for terms up to 90 days in March 2020 \cite{terms}. Actual dates matter. The files include advances spanning 91 and 92 calendar days. The 93-close test puts even the longest ordinary advance on the short side of the threshold. Both the one-day balance and the persistence tests use closing dates, counting a draw on its start date and removing it on its final payment date.
 
+Ackon and Ennis \cite{roll}, pp.~58--59, count 1,731 primary advances followed by a new loan to the same institution on the maturity date. Only 302 of these replacements have the same principal. A drop from \$100 million to \$40 million, for example, continues a \$40 million balance even though the two amounts differ. Our measure includes such partial replacements and overlapping loans. It also follows the balance from one contract to the next when several mature together.
+
 \subsection*{Limits of loan-level disclosures}
 
 An institution can partially prepay a multi-day advance \cite{faq}. The public file reports the initial principal, the final payment date and the borrower's total balance on dates when it takes out credit \cite{data}. In 2022 alone, on 170 distinct borrower-dates inside uninterrupted spells of primary credit alone, carrying each open row at its original amount would exceed the published total. This prevents a literal reading of original principal as daily exposure. A small difference in total dollar-days can also make a large difference to a rolling minimum. One low close can enter 93 consecutive windows.
 
 We use the other dates on a borrower's loan records twice. First, when a later draw reports earlier loans still outstanding, at least that amount had to survive the intervening gap. In the opposite direction a short-dated loan cannot fill a later balance after its final payment. These two restrictions give sharp paths with the loan disclosures alone. Second, when the Federal Reserve's weekly balance sheet lies near the sum of the upper paths, little room remains for an unreported interruption. We derive joint restrictions on the days of a week and verify consistency by supplying a complete repayment schedule in cents.
 
+The information set matters. Carlson and Styczynski \cite{rates}, Section~3, study the relation of primary borrowing to reserves and rates using internal Federal Reserve records of daily outstanding loans. We ask which comparisons can be made using public information alone. For example, the separate bounds for the two reporting years in \href{https://github.com/GhoulRabbit/persistent-primary-credit/tree/v1.0}{version 1.0} of this paper bounded the 93-close change between $-10.08$ and $43.38$ billion dollar-days. Accounting for the joint restrictions on the regular calendar raises the lower bound above $3.88$ billion. This step resolves the sign even though the two separate intervals overlap.
+
 Roberts \cite{survey} studies borrowing behavior following the 2020 terms change. Armantier, Cipriani and Sarkar \cite{stigma} measure stigma using the cost of alternative borrowing. Our question is how much funding was continuously in place across contracts, conditional on the public accounts. No comparison with the cost of outside funding enters the calculation. We do not infer that the measured balances were essential for survival or that the borrowers were rolling loans for regulatory reasons.
 
 \section{Identification from borrowing records}\label{sec:draw}
 
-Fix one borrower and one currency unit, a cent. A row $j$ has initial principal $p_j$, draw date $d_j$ and recorded repayment date $e_j>d_j$. The latter is the first close with zero remaining. On $[d_j,e_j)$ its balance is an integer, starts at $p_j$, stays positive and can only fall. The calendar of possible reductions is common to all loans and contains all draws and final repayments. In the main specification it includes every weekday, even a weekday holiday. On other dates we carry the last close forward. This allows more opportunities to repay than a calendar that excludes holidays.
+Fix one borrower and one currency unit, a cent. A row $j$ has initial principal $p_j$, draw date $d_j$ and recorded repayment date $e_j>d_j$. The latter is the first close with zero remaining. On $[d_j,e_j)$ its balance is an integer, starts at $p_j$, stays positive and can only fall. The calendar of possible reductions is common to all loans and contains all draws and final repayments. We carry the last close forward on dates outside the calendar. Section~\ref{sec:signs} specifies the calendars used in the comparisons.
 
 At each date $t$ with a draw, called an anchor, the file supplies a total $C_t$ across all active loans. The total must agree across rows drawn that day. We take new loans at face value at that close and allow same-day reductions on older loans. First consider the total across all credit types. This is also the primary credit balance whenever all loans in the spell are primary.
 
@@ -98,7 +104,82 @@ Every competing ledger is bounded by both terms. The new principal adds the same
 For the other direction fix two consecutive anchors $r<t$. At every intervening close the rows already open at $r$ must still carry at least the $o_t$ residual cents that will survive at $t$. The upper construction tells us exactly which rows can carry them. Keep those cents and prepay the remaining residuals on the first allowed date after $r$, dropping expiring rows as required. Every intervening close from that date onward has residual total $o_t$. Earlier closes are fixed by the calendar. This change preserves the allocation at $t$, so the construction works in every gap at once. The same argument after the last anchor uses required amount zero. The reserved cents are fixed throughout.
 \end{proof}
 
-For primary-only records the two paths therefore give exact extrema for every increasing function of the daily balances, including a sum of rolling minima. This does not give sharp bounds on a share whose denominator also varies. Moreover, a weekly total across borrowers can rule out either extreme. We next exploit this coupling.
+The order bounds alone leave an important gap. Suppose the upper path in a gap is 60 at two successive closes and the lower path is 10 at both. Balances of 20 followed by 30 fit both intervals. They would require another draw. The next result gives all the missing restrictions and exhibits a useful distinction between checking a ledger and assessing the direction of a change.
+
+\subsection*{Projection onto borrower balances}
+
+Take two consecutive anchors $r<t$ and include $r$ in the interval $[r,t)$. After the last anchor let $t$ be the last exit and put $o_t=0$. Let $n_s$ count open rows at $s$. For $r\le s<t$ put
+\[
+ a_s=n_s+o_t,\qquad x_s=b_s-a_s,\qquad H_s=U_s-a_s .
+\]
+Here $b_s$ is the total balance across the rows in the spell. At $r$ we have $x_r=H_r$. On a date closed to voluntary repayments we impose carryover. We assume throughout that draw and final payment dates are open.
+
+\begin{theorem}[Exact projection and lifting]\label{th:project}
+Suppose the anchor test in Theorem~\ref{th:ext} succeeds. A path of integer balances can be realized by individual loans precisely when, on each such interval,
+\[
+ x_r=H_r,\qquad 0\le x_s\le H_s,\qquad x_s\le x_{s-1}\quad(r<s<t),
+\]
+with equality in the last relation on closed dates. A single allocation rule realizes every admissible choice of these paths. At a given close its row balances depend only on that close's total and the disclosed records. Raising a feasible total by one cent there raises exactly one row by one cent.
+\end{theorem}
+
+\begin{proof}
+Excluding the reserved cent per row, residual principal can only fall between draws. The next anchor requires $o_t$ residual cents. These facts and the upper path give necessity.
+
+For sufficiency fix the allocations of Theorem~\ref{th:ext} at all anchors. On $[r,t)$ set aside the $o_t$ residual cents retained at $t$. Label every other residual cent held at $r$ by the earlier of its row's final payment date and $t$. Order these cents by that deadline, breaking ties by row and position in the row. The number with deadline strictly after $s$ is $H_s$. At close $s$ retain the last $x_s$ cents of the list. Every retained cent is still eligible, and the retained sets are nested. At $t$ discard the remaining list and start the new allocation. This preserves the required old balances at $t$. Closed dates change nothing. The last assertion follows by taking one more cent from the same ordered list. The allocations are computed as row amounts, so the construction need not enumerate individual cents.
+\end{proof}
+
+A loan's balance can change between two ledgers at just one close. The associated payment records may then change on two dates, at the close and immediately afterward. This distinction matters for the one-cent experiments below.
+
+\begin{corollary}[Daily facility disclosures]\label{cor:flow}
+For primary-only records, feasibility with an interval for the total at each close reduces to a capacitated circulation. A real feasible solution gives an integer one when the endpoints and loan records are integral. Linear functions of borrower balances can be optimized by minimum-cost flow.
+\end{corollary}
+\begin{proof}
+Use a row of date nodes $v_s$ and one chain of private nodes $w_s$ for each borrower interval, with a distinct terminal node $w_t$. Send $x_s$ from $w_s$ to $w_{s+1}$ within its bounds. Fund the first arc from $v_r$. Send each decrease to $v_s$ from $w_s$ at the date of the decrease and all final residual flow from $w_t$ to $v_t$. Omit the decrease arc at closed dates. Add a reverse arc $v_{s+1}\to v_s$ for each daily facility total after subtracting the known sum of the $a_s$ terms, intersecting the resulting bounds with the nonnegative half-line. With zero balances outside the observation span, conservation makes this reverse flow the sum of the private flows crossing that date. All feasible paths give circulations and conversely. Integrality follows from the node--arc incidence matrix. Costs on the private arcs implement the objective up to a constant.
+\end{proof}
+
+\begin{corollary}[Rounding with equal district totals]\label{cor:round}
+Consider two real paths for primary-only records with the same loan data and the same calendar. Suppose the paths agree on each district's total at each date. They can be rounded together to cent balances, preserving the equalities between the two paths and changing each borrower balance by less than a cent. If all district totals are integral they can be kept at their original values.
+\end{corollary}
+\begin{proof}
+Work in one district. Take two copies of the network in Corollary~\ref{cor:flow}, omit the reverse arcs for aggregate balances, and identify corresponding date nodes. Reverse the direction of every remaining arc of the second copy. The two flows cross each date cut in opposite directions. Since the fixed parts of the balance paths coincide, equality of the district totals gives zero net flow across every date cut. Taking differences of successive cuts gives conservation at the date nodes. Conversely, conservation implies the desired equalities.
+
+Restrict each private balance arc to the floor and ceiling of its real flow and use integrality. The fixed parts are in cents, so the borrower balances change by less than one cent. If every aggregate is integral, impose it separately in each copy using Corollary~\ref{cor:flow}, again with these private arc bounds.
+\end{proof}
+
+This rounding also respects any additional weekly intervals with enough slack. For a sum over several closes, the number of nonintegral borrower balances in the sum bounds its absolute change in cents. We still check the weekly constraints directly on all examples.
+
+The corollary requires daily totals or intervals. A weekly sum couples several reverse arcs. We keep those observations as separate inequalities. A second difficulty remains even if the daily totals are known exactly.
+
+\subsection*{The complexity of comparing persistent amounts}
+
+\begin{theorem}[Two successive loans per borrower]\label{th:hard}
+With an explicit calendar and $h$ as part of the input, deciding whether a strict fall in $P_h$ is consistent with the disclosures is strongly NP-complete. The same holds for a strict rise and for a tie. The claims hold for two consecutive reporting periods of equal length, exact daily facility totals and exactly two successive primary advances per borrower. Each advance lasts fewer than $h$ closes. One can replace daily totals by exact weekly means and Wednesday levels.
+\end{theorem}
+
+\begin{proof}
+A list of integer balances at every loan close is a polynomial certificate. We reduce from 3-Partition \cite{partition}. Given $n=3m$ positive integers $a_i$ with $B/4<a_i<B/2$ and $\sum_i a_i=mB$, the problem is to split them into $m$ groups of sum $B$. We may take $m\ge3$ and double all inputs so that $B$ is even.
+
+Count amounts in cents. Use Thursday--Wednesday weeks and set $h=7m+1$. The second period consists of $2m-1$ weeks numbered $2-m,\ldots,m$. In weeks $2-m,\ldots,0$, borrower $i$ holds a first advance of $1+a_i$ at face value. In weeks $1,\ldots,m$ the borrower has a second advance of $1+2a_i$. Each draw is on Thursday and each exit is the Thursday after the last stated week. The prescribed aggregate equals the sum of faces in the first block. In week $t$ of the second block it is
+\[
+ n+2(m+1-t)B,\qquad 1\le t\le m.
+\]
+Prescribe this value at every close. Equivalently, use it as both weekly mean and Wednesday level. There are no draws after Thursday within a week, so equality of the two forces every loan to be constant in that week. The totals are always feasible by paying down residual cents in any order at week boundaries.
+
+The first $m$ weeks of this period contribute zero to $P_h$. No borrower in this block has yet borrowed for $h$ closes. Write $x_{it}$ for the second loan's weekly balance above its reserved cent. For a close in week $t=2,\ldots,m$, the window includes at least one close of the first loan and the current close of the second. Monotonicity gives a floor of
+\[
+ 1+\min(a_i,x_{it})\ \ge\ 1+x_{it}/2 .
+\]
+Equality occurs exactly at $x_{it}=0$ or $2a_i$. The aggregate floor over the second period is consequently at least
+\[
+ K=7(m-1)(n+mB/2).
+\]
+Equality forces every residual to disappear in one step. At each of the $m$ boundaries after weeks $1,\ldots,m$, including the final exit, precisely $2B$ residual cents leave. Thus equality is equivalent to a partition into groups of sum $B$, each necessarily of size three. Conversely, such a partition attains the lower bound.
+
+The immediately preceding $2m-1$ weeks form the first reporting period. A distinct reference borrower holds two successive loans lasting $m$ and $m-1$ weeks. Only the last $m-1$ weeks contribute to $P_h$. Exact facility amounts force a constant balance of $C=n+mB/2$ throughout, giving $P_h=K$. This proves the tie claim. For a strict fall, prescribe $C+1$ through the first week of the second reference loan and $C$ thereafter, drawing both loans at $C+1$. The first period now contributes $K+7$. All second-period values are multiples of seven, so a strict fall again requires equality at $K$. Loan sizes and the number of closes remain polynomial in the strongly bounded instances of 3-Partition.
+Interchanging the two blocks gives the claim for a strict rise. The borrowers in the two blocks are distinct, so the first $m$ weeks in either block still contribute zero.
+\end{proof}
+
+This construction concerns the general comparison problem. The actual records have considerably more structure. In particular, only draw dates can interrupt a falling sequence of balances. We exploit this property before using the weekly observations.
 
 \section{Daily balances from weekly balance sheets}\label{sec:weekly}
 
@@ -133,7 +214,7 @@ $\max_{0\le k\le n}\{\sum_{j=1}^k v_{(j)}-kx\}$, using zero for the empty sum. E
 
 \subsection*{Joint restrictions in weekly disclosures}
 
-In the H.4.1 release \cite{h41,table} let $w$ be a Wednesday, $R_w$ its reported primary credit level and $M_w$ the average for the seven closes from Thursday through $w$. We allow each published number an absolute error $E$ of half a million dollars, converted to cents. With $G_w=\{w-6,\ldots,w\}$ use
+In the H.4.1 release \cite{h41,table} let $w$ be a Wednesday, $R_w$ its reported primary credit level and $M_w$ the average for the seven closes from Thursday through $w$. We allow each published number an absolute error $E$ of half a million dollars, converted to cents. Put $G_w=\{w-6,\ldots,w\}$. The three lower bounds are
 \begin{align*}
  H_{G_w}&=7(M_w-E),\\
  H_{\{w\}}&=R_w-E,\\
@@ -181,7 +262,7 @@ We extract the Wednesday level and weekly average of primary credit from H.4.1 i
  \ \le\ T(Y)\ \le\
  7\sum_{w\in Y\ {\rm Wed.}}(M_w+E)=T^+(Y).
 \]
-Here and below, dates prior to the first day of $Y$ supply the lookback. We do not reset balances on New Year's Day. For the supplementary 366-close comparison some early 2021 windows reach back before the first weekly restriction. Loan records still cover these dates. Table~\ref{tab:periods} gives the calendar dates and total exposure at the published means, with its maximum rounding error. The final period begins late enough that even the first 93-close window lies in retained weeks.
+Here and below, dates prior to the first day of $Y$ supply the lookback. We do not reset balances on New Year's Day. At long horizons the lookback reaches before the first weekly restriction. We measure runs in the supplied loan panel and set unobserved balances before the panel to zero. Every recorded advance starts after 1 January 2019. Every spell relevant to the long-horizon comparisons begins after an uncovered close in this panel. Table~\ref{tab:periods} gives the calendar dates and total exposure at the published means, with its maximum rounding error. The final period begins late enough that even the first 93-close window lies in retained weeks.
 
 \begin{table}[htbp]
 \centering
@@ -205,9 +286,288 @@ $[P_h^-/T^+,P_h^+/T^-]$, intersected with $[0,1]$. One can also bound the contri
 \end{equation}
 No independence assumption about rounding errors, borrowers or weeks is involved.
 
+\section{Identification at every persistence horizon}\label{sec:signs}
+
+Let $Y_1$ and $Y_2$ denote the first two rows of Table~\ref{tab:periods}, and set
+\[
+ \Delta_h=P_h(Y_2)-P_h(Y_1),\qquad h=1,2,\ldots .
+\]
+An amount can increase even as its share falls. This section concerns the sign of the amount change. The denominator enters later.
+
+\subsection*{Repayment dates}
+
+A voluntary payment on a date without a new drawing may never appear in the transaction file. The settlement calendar then matters. Between 1 January 2019 and 8 March 2023 there are 41 weekdays on which the entire panel records neither a draw nor a final payment. Write $\mathcal H$ for these dates. They coincide exactly with the weekday closures obtained from the Federal Reserve holiday rules \cite{calendar,juneteenth}. The check handles holidays on Saturday and Sunday differently. The first Wednesday after this range belongs to the excluded weeks.
+
+Let $\mathcal O\subseteq\mathcal H$ be the dates on which we allow voluntary reductions. Elsewhere we allow them on weekdays. The \emph{event calendar} takes $\mathcal O=\varnothing$. Through 8 March 2023 it allows payments on the recorded activity dates alone. The \emph{weekday calendar} takes $\mathcal O=\mathcal H$. The former is the natural specification for regular business days. The current service guide restricts payment requests through Discount Window Direct to local business hours \cite{dwd}. The other calendars measure sensitivity to the placement of unreported payments. They carry no assertion that lenders in fact processed instructions on the added dates.
+
+One further distinction concerns payment allocation. Current instructions describe applying a prepayment to the longest outstanding loans first \cite{faq}. A strict priority requirement on every historical balance reduction conflicts with the records under the row conventions of this paper. For example, on 25 November 2022 identifier 2041 still had a 3 November advance. Its 17 November and 25 November draws had original principals of \$15 million and \$10 million. All three final payment dates were 30 November. Yet the reported total on 25 November was \$20 million. The two newer loans alone would exceed it if both were still at face. We therefore study what the stated records and calendar restrictions imply, allowing allocation across outstanding rows. The examples below describe feasible records under that model.
+
+\subsection*{Fifty possible maps of the identified signs}
+
+For each $h$ and $\mathcal O$ let $\Sigma_h(\mathcal O)$ be the set of signs attained by $\Delta_h$ over the admissible ledgers. Write $\mathcal S=\{-,0,+\}$. A sign in this set has an integer-cent witness, including equality.
+
+\Needspace{13\baselineskip}
+\begin{theorem}[Identified signs]\label{th:map}
+For each of the $2^{41}$ calendars there are two integers $a,b$ for which
+\[
+ \Sigma_h(\mathcal O)=
+ \begin{cases}
+ \{+\} & 1\le h<a \ \text{or}\ 339\le h\le1003,\\
+ \mathcal S & a\le h\le b\ \text{or}\ 223\le h\le338,\\
+ \{-\} & b<h\le222,\\
+ \{0\} & h\ge1004.
+ \end{cases}
+\]
+The possible pairs are exactly
+\[
+ \{89,90,\ldots,98\}\times\{160,161,162,164,165\}.
+\]
+The event calendar gives $(98,160)$, and the weekday calendar gives $(89,165)$. Eleven dates suffice to determine the map. Each of the eleven changes the answer for some choice of the other dates.
+\end{theorem}
+
+For instance, on the event calendar a higher amount is forced for every window of at most 97 closes. A lower amount is forced from 161 through 222 closes. The gap between 162 and 164 in the list of possible endpoints is informative. Whatever the calendar, the same signs are attainable at 163 and 164.
+
+Table~\ref{tab:calendar} gives the complete test. For the upper block, the letters $J,I,L,C,V,T,D$ denote 20 June, 4 July, 5 September, 10 October, 11 November, 24 November and 26 December of 2022. For the lower block, $p,q,r,s$ denote 12 October, 11 November and 26 November of 2020 and 6 September of 2021. Within one entry all named dates must be available. Any one of the listed entries suffices. The final column counts subsets of the relevant seven or four dates, with no statistical interpretation.
+
+\begin{table}[htbp]
+\centering
+\caption{Minimal sets of additional repayment dates admitting all three signs}\label{tab:calendar}
+\begin{tabular}{@{}rllr@{}}
+\toprule
+Closes & Minimal sets & Otherwise & Subsets\\
+\midrule
+89 & $ILT$ & Rise & $16/128$\\
+90 & $LT,\ ICT$ & Rise & $40/128$\\
+91 & $IT,\ LT$ & Rise & $48/128$\\
+92 & $IT,\ LT,\ CT,\ JVT$ & Rise & $58/128$\\
+93 & $T,\ ILC,\ ILV$ & Rise & $76/128$\\
+94 & $T,\ IL,\ IC$ & Rise & $88/128$\\
+95 & $L,\ T,\ IC,\ IV$ & Rise & $108/128$\\
+96 & $I,\ L,\ C,\ T$ & Rise & $120/128$\\
+97 & $I,\ L,\ C,\ T,\ JV,\ VD$ & Rise & $123/128$\\
+\midrule
+161 & $p,\ q,\ r,\ s$ & Fall & $15/16$\\
+162 & $p,\ r,\ qs$ & Fall & $13/16$\\
+163, 164 & $p,\ r$ & Fall & $12/16$\\
+165 & $r,\ ps$ & Fall & $10/16$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+At the economically motivated window of 93 closes, permission to repay on Thanksgiving 2022 suffices for a decline. With Thanksgiving closed, a decline requires Independence Day and Labor Day, together with either Columbus Day or Veterans Day. The condition is also sufficient. It follows, for example, that closing just Thanksgiving and Labor Day forces an increase, even if all other weekdays are available.
+
+\begin{proof}[Proof of Theorem~\ref{th:map}]
+Increasing $\mathcal O$ enlarges the feasible set. We can prove a forced sign with all unlisted dates open and prove ambiguity with all unlisted dates closed. The numerical inequalities and the reconstruction of individual loans are proved by the integer computations in Section~\ref{sec:cert}. We give the logical reduction here.
+
+For every borrower the upper path reaches zero somewhere in every window of 1004 closes ending in either reporting year. This gives equality at all larger horizons. Of the first 1003 horizons, 810 have a forced sign even on the weekday calendar. The rising ranges are $1$--$88$ and $339$--$1003$, and the falling range is $166$--$222$. At 179 horizons, $98$--$160$ and $223$--$338$, the event calendar already admits all three signs. The remaining fourteen horizons require the calendar test.
+
+For those horizons we give three-sign witnesses for the 42 minimal sets in Table~\ref{tab:calendar}, counting the two identical rows at 163 and 164 separately. To prove necessity, a set of closed dates must meet every minimal opening set in the row. It suffices to study the inclusion-minimal sets that do so. For $h=93$ these are $\{T,I\}$, $\{T,L\}$ and $\{T,C,V\}$. The respective certified lower bounds on $\Delta_{93}$ exceed 142, 410 and 46 million dollar-days. Across the fourteen rows there are 28 such closure sets, counted by horizon. In each case we prove the indicated strict sign with just those dates closed. The checker verifies that every subset of the dates named in a row passes exactly one of the opening and closure tests. All other dates are unrestricted in that check.
+
+In the upper block the opening condition at $h$ implies the one at $h+1$. In the lower block the implication runs in reverse. The successive increases in the first count give each possible $a$. The decreases in the second give each possible $b$, with no change between 163 and 164. The date sets are disjoint, so each pair occurs. Finally, each letter appears in a minimal set. Removing that letter from the set changes the sign classification.
+\end{proof}
+
+\subsection*{Information in district balances}
+
+A natural way to look for hidden repayments is to compare transaction records with district totals. Kelly \cite{kelly} illustrates the information in district data for 18 March 2020. Consider a more detailed hypothetical disclosure. Suppose the primary credit outstanding in every lending district were reported exactly at every close. Does aggregation within a district matter for the comparison?
+
+\Needspace{7\baselineskip}
+\begin{theorem}[Equal district totals]\label{th:disclose}
+Fix a calendar and any $h$ for which $\Sigma_h(\mathcal O)=\mathcal S$. There exist three ledgers giving an increase, a decrease and equality, respectively. They agree on the daily primary credit total of each of the twelve lending districts throughout the sample. The increase and decrease ledgers differ in the allocation of a single cent between two loans at one close.
+\end{theorem}
+
+\begin{proof}
+The construction is by integer witnesses. Each primary borrower in these records has a single lending district. For $98\le h\le160$ and $223\le h\le338$ we provide triples that obey the event calendar. For each other ambiguous case take any one minimal opening set from Table~\ref{tab:calendar} contained in $\mathcal O$. Its three schedules work unchanged when more dates are allowed. The test in Section~\ref{sec:cert} verifies each row and checks equality of the twelve totals date by date. At the one altered close it compares the two individual balances. On all other closes every loan has the same balance in the two strict examples.
+\end{proof}
+
+At 93 closes, for example, admit Thanksgiving 2022 as the only extra date. Moving one cent at the close of 19 October between rows 342 and 413 of the 2022 fourth-quarter file changes $\Delta_{93}$ from $-10$ to $9$ cent-days. Both loans are in District 3. The date on which the two histories differ need not be the date on which an extra payment opportunity was allowed.
+
+The uncertainty can be economically appreciable as well. On the event calendar take $h=338$. Two histories differ only on 7 December 2020 in rows 367 and 505 of the fourth-quarter file for that year. Both loans are in District 11. Moving \$9{,}999{,}999.99 changes $\Delta_{338}$ from $-\$63{,}778{,}730.94$ to $\$136{,}221{,}268.72$ in dollar-days. The altered close precedes both reporting years. It still enters the minimum for many windows ending in 2021.
+
+The additional totals in this theorem are generated by the paired histories. The statement is existential at each horizon. It shows that daily district totals can leave the comparison open, even at cent precision. The triples may differ across horizons.
+
+\subsection*{Two changes of sign in every ledger}
+
+Table~\ref{tab:calendar} varies the ledger at each horizon. It leaves open a different question. Could a single repayment history produce several increases and decreases as we move the threshold from three months toward six? Both yearly amounts are decreasing functions of the window length. Their difference need not be monotone. For example, give the first period two separate spells, a balance of 5 for one close and 1 for five closes. Give the second a single balance of 3 for three closes. With a preceding zero for each spell the difference is $-1$ at one close, $2$ at two closes and $-2$ at four closes. To control the difference we use a restriction on the \emph{starts} of sustained balances.
+
+\Needspace{12\baselineskip}
+\begin{theorem}[Two crossings]\label{th:shape}
+Fix a calendar and a feasible ledger. As $h$ increases from 1 to 1003, the nonzero signs of $\Delta_h$ form three nonempty consecutive runs, positive, negative and positive. There is at most one zero at each transition.
+
+On $89\le h\le165$ there are positive weights $w_h$ such that $\Delta_h/w_h$ decreases strictly for every ledger. On $223\le h\le338$ another set of positive weights makes $\Delta_h/w_h$ increase strictly. Both sets of weights are common to all calendars.
+
+For a fixed calendar the first transition can occur at a tie at any $h=a,\ldots,b$, or strictly between $j$ and $j+1$ for any $j=a-1,\ldots,b$. The second can occur at a tie at any $h=223,\ldots,338$, or strictly after any $j=222,\ldots,338$. These are marginal statements about the two locations.
+\end{theorem}
+
+For a single borrower write $m_t=\min_{t-h<s\le t}b_s$. The amount lost at date $t$ when the window grows by one is
+\[
+ e_t=m_t-\min(m_t,b_{t-h})=(m_t-b_{t-h})_+ .
+\]
+A level $x$ in the interval $(b_{t-h},m_t]$ first returns above the threshold at date $t-h+1$ and stays at or above it through $t$. A positive $e_t$ therefore requires a draw at $t-h+1$.
+
+\begin{lemma}[Disjoint balance levels]\label{lem:levels}
+At every close $s$,
+\begin{equation}\label{packing}
+ m_s+\sum_{s<t<s+h} e_t\le b_s,
+ \qquad m_s\le m_{s-1}+e_s.
+\end{equation}
+Any terms with unknown windows may be omitted from the left side of the first inequality.
+\end{lemma}
+\begin{proof}
+Consider each interval $(b_{t-h},m_t]$ of positive length in the sum. It lies below $b_s$ because $s$ belongs to the corresponding window. It lies above $m_s$ because $t-h$ belongs to the window ending at $s$. For $s<t<u<s+h$, the date $u-h$ belongs to the window ending at $t$, so $m_t\le b_{u-h}$. Thus the level intervals are disjoint. Their lengths and the floor $m_s$ must fit in $b_s$. For the second inequality the minimum over the $h+1$ dates ending at $s$ is at most $m_{s-1}$. The remaining amount is $e_s$.
+\end{proof}
+
+One close can rule out many putative starts. For example, suppose the floor at that close is 30 and the current balance is 50. Two subsequent windows of length $h$ that still contain this close cannot each lose 15 on extension to $h+1$. Taken separately, both losses fit the 20 above the floor. Together, they require 30 distinct levels there. This is the restriction that lets us compare adjacent horizons without identifying individual repayment dates.
+
+\begin{proof}[Proof of Theorem~\ref{th:shape}]
+Use $d=1$ on the first band and $d=-1$ on the second. Let $E_h$ be the sum of the $e_t$ over borrowers and the second period minus the corresponding sum for the first. By definition $E_h=\Delta_h-\Delta_{h+1}$. With \eqref{packing} the certificates in Section~\ref{sec:cert} give, for every adjacent pair in either band, a positive rational $\lambda_h$ with
+\begin{equation}\label{factor}
+ d\bigl(\lambda_h\Delta_h-\Delta_{h+1}\bigr)>6{,}000{,}000
+ \quad\text{dollar-days}.
+\end{equation}
+All 191 inequalities hold on the weekday calendar and hence on every smaller one. Starting each band at $w_h=1$ and taking $w_{h+1}=\lambda_h w_h$ proves strict monotonicity after rescaling. Together with the forced signs in Theorem~\ref{th:map}, this gives the first assertion.
+
+It remains to see why no strict transition location is missed. At every ambiguous horizon the two opposite-sign examples in Theorem~\ref{th:disclose} differ in the allocation of one cent on one date. Each affected window changes the sum of borrower floors by at most one cent, because one loan increases and the other decreases. Thus each example has $|\Delta_h|<h$ cent-days. The verified margins in \eqref{factor} exceed $366\max(1,\lambda_h)$ cent-days. In the two examples, $d\Delta_{h-1}$ is therefore positive and $d\Delta_{h+1}$ negative whenever these neighbors lie in the band. At the outer endpoints the same conclusion follows from the forced signs. The examples give strict transitions on both sides of $h$. Ties are attained by the third ledger in each triple of Theorem~\ref{th:disclose}.
+\end{proof}
+
+\section{The age distribution of outstanding balances}\label{sec:age}
+
+A longer-lived component can grow while accounting for less of the outstanding stock. To measure the composition of that stock, choose uniformly from all triples $(i,t,k)$ with $t\in Y_j$ and $1\le k\le b_{it}$, counting balances in cents. Define the age $D_j$ to be the number of consecutive closes ending at $t$ on which borrower $i$ held at least $k$ cents. A borrower carrying 60 cents yesterday and 100 today has 40 levels of age one today. The first 60 may be much older. This definition follows a balance level through changes of contract.
+
+Write $T_j=T(Y_j)$ and $P_{jh}=P_h(Y_j)$ in cent-days. Counting eligible levels gives
+\begin{equation}\label{survival}
+ S_j(h)=\Pr(D_j\ge h)=\frac{P_{jh}}{T_j},
+ \qquad G_h=S_2(h)-S_1(h).
+\end{equation}
+The probability here describes the weighting within a ledger. We put no distribution on ledgers.
+
+\Needspace{14\baselineskip}
+\begin{theorem}[One crossing of the shares]\label{th:age}
+On every calendar $G_1=0$. For each $h$ the set of possible signs of $G_h$ is
+\[
+\begin{cases}
+ \{-\} & 2\le h\le373,\\
+ \{-,0,+\} & 374\le h\le433,\\
+ \{+\} & 434\le h\le1003,\\
+ \{0\} & h\ge1004.
+\end{cases}
+\]
+For every ledger $G_h<-0.0011$ throughout $2\le h\le366$. From 374 to 434 closes $G_h$ increases by more than $0.0001$ per close. Hence each ledger has a single change of direction in sign, with at most one intervening tie. A tie can occur at any $h$ from 374 through 433. A strict crossing between $h$ and $h+1$ can occur at any $h$ from 373 through 433.
+
+For each ambiguous $h$ all three signs occur with identical daily district totals. The two strict signs again differ by the allocation of one cent between two loans at one close.
+\end{theorem}
+
+\begin{proof}
+Use $M=10^8$ cents and write $T_j/M\in[L_j,U_j]$. Table~\ref{tab:periods} gives
+\[
+ (L_1,U_1,L_2,U_2)=(272188,272552,1140139,1140503).
+\]
+The linear comparisons
+\begin{align*}
+ -G_h&\ge (L_2P_{1h}-U_1P_{2h})/(M U_1 L_2),\\
+ G_h&\ge (L_1P_{2h}-U_2P_{1h})/(M L_1 U_2)
+\end{align*}
+allow the computations in Section~\ref{sec:cert} to apply with different weights. The separate balance bounds suffice for most horizons. We also give price certificates at $2$--$6$, $354$--$373$ and 434. These establish the claimed strict signs and the uniform margin through 366. Both amounts vanish for $h\ge1004$.
+
+For the slope use the mass of levels of exact age $h$. A level counted at $t$ first attained its current run on $u=t-h+1$. Given balance bounds $\ell_s,U_s$ on that borrower, its mass $e_t$ from Lemma~\ref{lem:levels} satisfies
+\[
+ \left(\min_{u\le s\le t}\ell_s-U_{u-1}\right)_+
+ \le e_t\le
+ \min\left\{f_u,\left(\min_{u\le s\le t}U_s-\ell_{u-1}\right)_+\right\},
+\]
+where $f_u$ is the new primary principal at $u$. Let $a_h$ sum the lower bounds for the first period and $B_h$ the upper bounds for the second. On $374\le h\le433$ the calculation gives
+\[
+ G_{h+1}-G_h
+ =\Pr(D_1=h)-\Pr(D_2=h)
+ \ge\frac{L_2a_h-U_1B_h}{M U_1 L_2}>10^{-4}.
+\]
+Only draw dates need to be examined. The bound may use different ledgers for individual terms. Their sum still bounds every common ledger.
+
+For the reverse inclusion we construct triples on the event calendar at each ambiguous horizon. In all of them $T_1/M=272320$ and $T_2/M=1140340$. The ratio of the totals is $67/16$, so equality requires exactly $16P_{2h}-67P_{1h}=0$. Our two strict examples have $|G_h|<10^{-4}$. As in Theorem~\ref{th:shape}, the slope and forced signs give strict crossings on both sides. All triples retain their properties as the calendar expands.
+\end{proof}
+
+The upper tail is heavier in the second period on every ledger. The following result quantifies how strongly the rest of the distribution moves in the opposite direction.
+
+\begin{corollary}[Increasing concave order]\label{cor:age}
+For every ledger the mean age falls by more than 51 closes. If ages are capped at 366, the mean falls by more than 54 closes. For every nondecreasing concave function $f$ on the integers from 1 through 1003,
+\begin{equation}\label{concave}
+ \mathbb E f(D_1)-\mathbb E f(D_2)
+ \ \ge\ 0.0026\,\bigl(f(1003)-f(1)\bigr).
+\end{equation}
+The inequality is strict for nonconstant $f$.
+\end{corollary}
+\begin{proof}
+Put $C_k=-\sum_{h=2}^kG_h$. By \eqref{survival}, $C_k$ is the difference in mean age after capping ages at $k$. Summing the lower bounds for $-G_h$, including the negative ones, gives $C_{366}>54$ and $C_{1003}>51$. The same checks give $C_k>0.0026(k-1)$ for every $2\le k\le1003$.
+
+Write $v_h=f(h)-f(h-1)$ for $h\ge2$ and put $v_{1004}=0$. The differences are nonnegative and nonincreasing. Summation by parts gives
+\[
+ \mathbb E f(D_1)-\mathbb E f(D_2)
+ =-\sum_{h=2}^{1003} v_hG_h
+ =\sum_{k=2}^{1003}(v_k-v_{k+1})C_k .
+\]
+Substitution proves \eqref{concave}, with a positive weight on some strict comparison whenever $f$ is nonconstant.
+\end{proof}
+
+\subsection*{Bounds on the fall in mean age}
+
+We can narrow the mean comparison by imposing a common path across horizons. Put $Q_j=\sum_{h=2}^{1003} P_{jh}$. For a fixed ledger the decrease in mean age is $Q_1/T_1-Q_2/T_2$. The terms for $h=1$ cancel. Its lower and upper bounds follow respectively from
+\[
+ \frac{L_2 Q_1-U_1 Q_2}{M U_1 L_2}
+ \ \le\ \mathbb E D_1-\mathbb E D_2\ \le\
+ \frac{U_2 Q_1-L_1 Q_2}{M L_1 U_2}.
+\]
+We bound the two numerators jointly over all horizons, aggregating identical window formulas before applying the inequalities in Section~\ref{sec:cert}. This step prevents the choice of a different balance at a given date for every horizon using it.
+
+\begin{table}[htbp]
+\centering
+\caption{Decrease in mean age of outstanding balance levels, in closes}\label{tab:mean}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Calendar & Lower bound & Low example & High example & Upper bound\\
+\midrule
+Event & $55.930$ & $56.295$ & $81.327$ & $81.693$\\
+Weekday & $54.546$ & $54.914$ & $82.365$ & $82.945$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+In Table~\ref{tab:mean} each of the outer bounds has a feasible example within 0.6 of a day. On either calendar the mean age of an outstanding balance level fell by about two to three months. Even with the increase in the longest-lived balances, the larger stock in 2022 was substantially younger.
+
+\section{Comparisons under one fixed set of district totals}\label{sec:joint}
+
+The examples in Theorems~\ref{th:disclose} and \ref{th:age} can use different totals for different horizons. We now hold one complete set of daily district totals fixed while asking about \emph{all} horizons.
+
+\Needspace{12\baselineskip}
+\begin{theorem}[Simultaneous reversals]\label{th:joint}
+On the event calendar there exist two full ledgers with identical daily district totals that give opposite signs for $\Delta_h$ at 108 horizons and for $G_h$ at 32 more. Their three strict crossing locations, specified by the last horizon before each change, are
+\[
+ (102,284,411)\quad\text{and}\quad(149,223,379).
+\]
+For these same totals every integer in each of the three intervals
+\[
+ [102,149],\quad [223,284],\quad [379,411]
+\]
+is attained as the corresponding strict crossing location, considered separately. The same conclusions hold on every larger calendar.
+\end{theorem}
+
+For example, the two ledgers give a decline of \$12.995 billion and a rise of \$7.939 billion in dollar-days at 123 closes. Their ambiguity is substantial even on a scale where cent differences disappear. The amounts have opposite signs at every horizon from 103 through 149 and from 224 through 284. The share changes have opposite signs from 380 through 411.
+
+\begin{proof}
+For the two ledgers, the program checks the individual loans and compares every daily total by district. It verifies the reported crossing locations by direct calculation. The ledgers also agree on all mixed spells and on all spells with a late final payment. Keep those spells fixed below.
+
+We prove the interval assertion for any two ledgers agreeing in this way. In each district subtract the fixed contributions from its daily totals. By Corollary~\ref{cor:flow}, the remaining balances give two integral circulations with identical aggregate arcs. Their difference, reversing arcs with a negative difference, is a nonnegative integral circulation. Follow positive arcs until a node repeats, subtract one unit on the resulting simple cycle and repeat. Each move takes the original flow one unit toward the other on each affected arc. It stays within the arc bounds, leaves aggregate flows unchanged and therefore preserves all weekly disclosures. By Theorem~\ref{th:project} every intermediate flow lifts to a ledger.
+
+One cycle changes each individual balance by at most one cent on any date. A minimum of balances then changes by at most one cent. With $N=3428\cdot728$, a single move changes any $\Delta_h$ by at most $N$ cent-days. For a share difference the change is at most $N(1/T_1+1/T_2)<10^{-7}$ because both denominators stay fixed.
+
+Fix an interior position $j$ between two witnessed strict crossing locations of the same kind. Orient the sequence to be positive before the crossing and negative after it. At the two endpoints, the values at $j,j+1$ are either both negative or both positive. Traverse the cycles from the latter endpoint to the former. If the strict pattern $(+,-)$ never occurs, the first step at which the value at $j$ becomes nonpositive starts with both values nonnegative and ends with both nonpositive. This follows from the one-way sign implications, including their strict form at zero. At the start of that step both absolute values are bounded by the one-step change.
+
+For amounts this contradicts \eqref{factor}, since the checker verifies $0<\lambda_j<2$ and $3N<600{,}000{,}000$ cent-days. For shares it contradicts the slope exceeding $10^{-4}$ in Theorem~\ref{th:age}. Thus a strict crossing after $j$ must occur. The argument keeps the fixed totals throughout.
+\end{proof}
+
+The numerical size of the remaining uncertainty also matters away from a change of sign. In a second pair with identical daily district totals the 93-close increase is 8.202 or 31.347 billion dollar-days. Their difference of more than 23.144 billion is over 70\% of the entire outer width in Table~\ref{tab:growth} for the event calendar. In another pair the decline in mean age is 78.397 or 66.838 closes. Even exact district totals can therefore leave a difference exceeding eleven days in the measured change in age.
+
 \section{Persistent share of the increase in borrowing}
 
-Table~\ref{tab:p} reports the bounds before and after using H.4.1. The draw records alone force at least \$39.09 billion in dollar-days of 93-close funding in 2021. Weekly data lift that floor to \$102.04 billion in dollar-days. The difference comes from restricting how far the balance could have fallen on quiet days, including days without a new loan anywhere in the borrower's file.
+Table~\ref{tab:p} reports the bounds before and after using H.4.1. The draw records alone force at least \$39.088 billion in dollar-days of 93-close funding in 2021. Weekly data lift that floor to \$102.038 billion in dollar-days. The difference comes from restricting how far the balance could have fallen on quiet days, including days without a new loan anywhere in the borrower's file.
 
 \begin{table}[htbp]
 \centering
@@ -219,18 +579,18 @@ Table~\ref{tab:p} reports the bounds before and after using H.4.1. The draw reco
 \cmidrule(lr){4-6}
 Period & Closes & Floor & Lower & Feasible & Upper & Percent\\
 \midrule
-2021 & 31  &65.10 &162.15 &169.70 &174.31 &$[59.49,64.04]$\\
-2022 & 31  &213.96 &330.49 &403.34 &416.65 &$[28.97,36.55]$\\
+2021 & 31 & 65.10 & 162.15 & 169.70 & 174.31 & $[59.49,64.04]$\\
+2022 & 31 & 213.96 & 330.49 & 403.34 & 416.65 & $[28.97,36.55]$\\
 \addlinespace
-2021 & 93  &39.09 &102.04 &118.40 &123.80 &$[37.43,45.49]$\\
-2022 & 93  &95.72 &113.73 &139.92 &145.42 &$[9.97,12.76]$\\
-2024 part & 93 &69.97 &169.79 &242.58 &297.13 &$[16.81,29.44]$\\
+2021 & 93 & 39.09 & 102.04 & 118.40 & 123.80 & $[37.43,45.49]$\\
+2022 & 93 & 95.72 & 113.73 & 139.92 & 145.42 & $[9.97,12.76]$\\
+2024 part & 93 & 69.97 & 169.79 & 242.58 & 297.13 & $[16.81,29.44]$\\
 \addlinespace
-2021 & 181 &27.48 &66.12 &72.77 &77.40 &$[24.25,28.44]$\\
-2022 & 181 &49.35 &54.42 &61.41 &65.77 &$[4.77,5.77]$\\
+2021 & 181 & 27.48 & 66.12 & 72.77 & 77.40 & $[24.25,28.44]$\\
+2022 & 181 & 49.35 & 54.42 & 61.41 & 65.77 & $[4.77,5.77]$\\
 \addlinespace
-2021 & 366 &0.50 &7.73 &23.13 &23.42 &$[2.83,8.61]$\\
-2022 & 366 &25.51 &28.94 &32.25 &33.05 &$[2.53,2.90]$\\
+2021 & 366 & 0.50 & 7.73 & 23.13 & 23.42 & $[2.83,8.61]$\\
+2022 & 366 & 25.51 & 28.94 & 32.25 & 33.05 & $[2.53,2.90]$\\
 \bottomrule
 \end{tabular}
 
@@ -242,13 +602,31 @@ Amounts are billions of dollar-days rounded to the nearest hundredth. Share inte
 
 \subsection*{The 93-close component}
 
-Even the lowest 2021 share exceeds the highest 2022 share by more than 24.68 percentage points using unrounded numbers. Yet the amount intervals intersect. A fall in the share does not settle whether borrowers held fewer dollars continuously. What we can bound tightly is the contribution to growth. In billions of dollar-days, \eqref{growth} yields
+Even the lowest 2021 share exceeds the highest 2022 share by more than 24.68 percentage points using unrounded numbers. The two amount intervals in Table~\ref{tab:p} overlap. A direct comparison of the two years on the same ledger gives considerably more information.
+
+\begin{table}[htbp]
+\centering
+\caption{Change in 93-close credit, billions of dollar-days}\label{tab:growth}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Calendar & Lower bound & Low example & High example & Upper bound\\
+\midrule
+Event & $3.8824$ & $3.9764$ & $36.5792$ & $36.8281$\\
+Weekday & $-6.3575$ & $-4.0465$ & $40.9054$ & $41.1523$\\
+\bottomrule
+\end{tabular}
+
+\smallskip
+\begin{minipage}{.99\linewidth}\small
+The outer columns round outward. The inner columns give changes on complete, separately feasible histories, rounded to the nearest 100{,}000 dollar-days.
+\end{minipage}
+\end{table}
+
+In billions of dollar-days the increase $\Delta T=T_2-T_1$ lies between 867.587 and 868.315. Dividing the event-calendar bounds in Table~\ref{tab:growth} by these denominators gives
 \[
- \frac{\Delta P_{93}}{\Delta T}\le
- \frac{145.418021-102.03839946925}{1{,}140.139-272.552}
- <0.0501 .
+ 0.447\% < \frac{\Delta_{93}}{\Delta T} <4.245\%.
 \]
-At least 94.99\% of the net increase therefore came from funding above the borrowing institution's own 93-close minimum. A continuing borrower with a large temporary top-up contributes to that increase even if it never left the facility. Equating the increase with entry by new borrowers would miss this case.
+Thus more than 95.75\% of the expansion lay above each borrower's own 93-close floor in aggregate. A continuing borrower with a large temporary top-up contributes to this increase even if it never left the facility. The weekday calendar gives a range from $-0.74\%$ to $4.75\%$, with a decline and a rise both feasible. The figures come from direct certificates for the numerator, using \eqref{prices} below. In particular the sign on the event calendar follows from the same joint accounting restrictions that bound the size of the increase.
 
 In the 29 weeks of 2024 the lower share bound of 16.81\% again exceeds the 2022 upper bound. The shorter period and different calendar months make this a separate comparison. We do not fill in the missing crisis weeks or infer the time at which the change took place.
 
@@ -271,7 +649,7 @@ This is an accounting effect. It would occur even if each institution's borrowin
  \node[below] at (\x,.47) {\x};
 }
 \draw (0,.52)--(400,.52);
-\foreach \y/\h/\a/\b/\c/\d in {8.5/93/102.0384/123.80493/197.19314/220.46550,6.5/93/113.72764/145.41802/292.16222/388.92496,4/181/66.11656/77.40237/197.09043/220.46550,2/181/54.41522/65.76877/130.35452/164.83635}{
+\foreach \y/\h/\a/\b/\c/\d in {8.5/93/102.03840/123.80493/197.19314/220.46550,6.5/93/113.72764/145.41802/292.16222/388.92496,4/181/66.11656/77.40237/197.09043/220.46550,2/181/54.41522/65.76877/130.35452/164.83635}{
  \draw[line width=1.2pt] (\a,\y)--(\b,\y);
  \draw[fill=black] (\a,\y) circle (1.6pt) (\b,\y) circle (1.6pt);
  \draw[line width=.7pt] (\c,{\y-.60})--(\d,{\y-.60});
@@ -294,7 +672,7 @@ At 181 closes even the pooled amount falls, from at least 197.09 to at most 164.
 
 At 31 closes the amount at the same borrower rises by at least 156.18 billion dollar-days. At 181 closes it falls by at least 0.347 billion, a small separation that also has the same sign for every integer horizon from 180 through 186. At 366 closes the amount rises again, by at least 5.52 billion. These are comparisons of nested parts of the balance. A unit counted at 366 closes also counts at 181. The change in the intermediate part $P_{181}-P_{366}$ must therefore be a decrease of more than 5.86 billion dollar-days.
 
-The last increase is unusually concentrated. Only two identifiers have positive 366-close upper bounds in 2022. One of them, unit 1035 in the replication files, contributes exactly 25.51 billion dollar-days under both bounds, up from zero in 2021. Its long spell starts on 11 January 2021, too late to supply a 366-close window ending in the 2021 reporting year. Remove this identifier from both years. The remaining 2022 upper bound of 7.54 is below the remaining 2021 lower bound of 7.728. Thus the direction of the year-long comparison reverses upon removing a single borrower. We found this contrast when examining additional horizons. The main test uses 93 closes for the separate contractual reason given in Section~1.
+The last increase is unusually concentrated. Only two identifiers have positive 366-close upper bounds in 2022. One of them, unit 1035 in the replication files, contributes exactly 25.51 billion dollar-days under both bounds, up from zero in 2021. Its long spell starts on 11 January 2021, too late to supply a 366-close window ending in the 2021 reporting year. Remove this identifier from both years. The remaining 2022 upper bound of 7.54 is below the remaining 2021 lower bound of 7.728. Thus the direction of the year-long comparison reverses upon removing a single borrower. The contractual reason for the 93-close comparison is independent of this concentration at 366 closes.
 
 \section{Sensitivity and replication}\label{sec:rep}
 
@@ -314,22 +692,96 @@ For each of the 2,156 identifiers with a positive stock upper bound in either re
 
 Allow repayments on any calendar day. The 2021 lower share at 93 closes becomes 31.92\% rounded down, well above the 2022 upper share of 12.76\% rounded up. Alternatively, keep weekends fixed but double the tolerance on each disclosure to \$1 million, including in the denominator. The corresponding bounds are 37.01\% and 12.76\%. Finally, permitting zero in place of the last cent of each open row leaves the two baseline endpoints unchanged at the displayed precision.
 
-The fall in the 181-close \emph{amount} at individual borrowers is less secure. Allowing weekend payments reduces the 2021 lower endpoint to 63.46 billion dollar-days. The wider disclosure tolerance alone reduces it to 65.54 billion. Either interval overlaps the 2022 interval with upper endpoint 65.77 billion. The 181-close share comparison and the fall in the pooled amount survive both of these separate changes. The rise in the 366-close amount also survives each change, but its dependence on one borrower counsels against interpreting it as a broad shift.
+The separate bounds on the 181-close \emph{amount} illustrate the limits of comparing the two periods one at a time. Allowing weekend payments reduces the 2021 lower endpoint to 63.46 billion dollar-days. The wider disclosure tolerance alone gives a lower bound of 65.539 billion. Either interval overlaps the 2022 interval with upper endpoint 65.77 billion, leaving the direction undecided by this calculation. These changes go beyond the calendar family in Theorem~\ref{th:map}. The 181-close share comparison and the fall in the pooled amount survive both of these separate changes. The rise in the 366-close amount also survives each change, but its dependence on one borrower counsels against interpreting it as a broad shift.
 
-\subsection*{Replication}
+\subsection*{Replication from the loan records}
 
-A possible concern is that individually reasonable constraints could be mutually inconsistent. The \href{https://github.com/GhoulRabbit/persistent-primary-credit/tree/v1.0}{replication package} supplies a feasible schedule of 4,236 reductions before final repayment. Begin each row at its reported loan amount, apply the listed reductions and set the row to zero on its exit date. This constructs a path for every loan, including the mixed and late spells. A check in integer cents verifies the dates, positivity, monotonicity and totals for all 41,626 rows. It also compares each retained Wednesday and each seven-day sum with the published figures. Every discrepancy is strictly inside the rounding allowance.
+The \href{https://github.com/GhoulRabbit/persistent-primary-credit/tree/v2.0}{replication package} gives a feasible schedule of 4,236 interim reductions. We found it by solving a linear feasibility problem with a small margin inside the rounding intervals, then checking every constraint in integer cents. This schedule has payments only on recorded activity dates. It produces the feasible column of Table~\ref{tab:p}.
 
-We found the schedule by solving a linear feasibility problem in remaining balances, restricting changes to dates with at least one draw or exit in the panel. The weekly inequalities leave a small margin inside the rounding intervals. Rounding the solution to cents and replaying all constraints produces the certificate. The restriction on dates is used only to find a witness. The bounds permit changes on a larger calendar. The witness is one possible history and should not be read as an estimate of when repayments actually occurred.
+The source builder records original row numbers and file hashes. As a separate check the program enumerates 10,319 repayment histories for three small loans over five closes. In each of the 829 disclosure classes the checker compares all projected paths with the enumerated borrower totals. It lifts every path and checks the one-cent property of Theorem~\ref{th:project}. Both paths in Theorem~\ref{th:ext} belong to the class and attain all coordinate extrema. We next describe the certificates for the comparisons involving all borrowers at once.
 
-The offline calculation uses the supplied extracts and this certificate. It also enumerates 10,319 repayment histories for three small loans over five closes. For each of the 829 groups with the same input rows and disclosed anchor totals, it checks that both simultaneous paths belong to that group and attain all coordinate extrema. The test complements the proof in Section~\ref{sec:draw}. The source builder records the original row numbers and file hashes, and the output tables retain integer cent-days for independent calculations.
+\section{Verification of the horizon comparisons}\label{sec:cert}
 
-The central distinction is between sustained credit at the facility and funding that a given borrower maintained across successive contracts. In the 2022 expansion, average balances rose sharply and the facility maintained a larger 93-close floor. Only a small fraction of the net increase could have been present continuously at the same borrowers for that long. The disclosures answer this accounting question while leaving the purpose and cost of the borrowing open.
+For a forced sign we must exclude every adverse allocation, including allocations very far from one another on adjacent dates. For a possible sign we must exhibit a single history across all borrowers and dates. We describe the two computations separately. The verifier uses integer arithmetic, the underlying extracts and the supplied certificates.
+
+\subsection*{Borrower paths and reporting constraints}
+
+Theorem~\ref{th:project} gives one chain of residual balances between successive anchors of each pure spell. Substitute constants at fixed closes, reuse the same variable on closed dates and intersect the bounds with Section~\ref{sec:weekly}. A lower bound at a later point in a chain is also a lower bound at each earlier point. For the sum over all borrowers, impose both sides of each retained Wednesday and seven-day restriction.
+
+For a mixed spell one may use a primary balance between zero and open primary face. To strengthen the calculation we sometimes introduce a balance variable for each live loan in that spell. We impose the row restrictions, the total across programs at draws and the equality between each daily primary total and the sum of its primary loans. The proof of a bound may discard restrictions after 8 March 2023. Every ledger still projects into the resulting larger set. For the 191 adjacent comparisons the program also checks directly that no mixed spell contains 89 consecutive positive primary closes ending in either reporting year. Feasibility examples retain the complete panel and all 198 reporting weeks.
+
+\subsection*{Linear inequalities for a rolling minimum}
+
+For one window only the final observation in each decreasing stretch can attain a lower minimum than its predecessors. Each remaining balance is fixed or has the form $p_j+x_j$ with $L_j\le x_j\le U_j$ in residual cents. Write $c$ for the smallest of the fixed values and upper endpoints. Discard choices with $l_j=p_j+L_j\ge c$ and put $u_j=p_j+U_j$ for the others. The floor has the form $c-y$ with
+\[
+ y=\max\bigl(\{0\}\cup\{c-p_j-x_j:j\in J\}\bigr).
+\]
+Group equal formulas with their multiplicities within a borrower and period. Every actual path satisfies $y\ge0$, $y\ge c-p_j-x_j$ and $y\le c-\min(\{c\}\cup\{l_j\})$. The upper bound can be improved when several choices could determine the floor.
+
+\begin{proposition}[Bounds for the deficit]\label{pr:deficit}
+For every $\theta\le c$,
+\begin{equation}\label{secant}
+ y\le c-\theta+
+ \sum_{j:\,l_j<\theta}
+ \frac{\theta-l_j}{u_j-l_j}(U_j-x_j).
+\end{equation}
+If another deficit $y'$ satisfies $y'\ge v-p_j-x_j$ with $v\ge\theta$, its contribution may replace the $j$th summand by
+$(\theta-l_j)y'/(v-l_j)$.
+\end{proposition}
+\begin{proof}
+The positive gap between $\theta$ and the minimum is bounded by the sum of the positive gaps for the separate choices. The function $(\theta-b)_+$ lies below its chord on $[l_j,u_j]$ since $u_j\ge c$. This gives \eqref{secant}. For the second claim, on $[l_j,\theta]$ the ratio $(\theta-b)/(v-b)$ is at most $(\theta-l_j)/(v-l_j)$, using the endpoint convention when $v=\theta$. Above $\theta$ the gap vanishes.
+\end{proof}
+
+We use the cap and lower endpoints as thresholds. Inequalities with the opposite sign of the objective can supply the deficit $y'$ in Proposition~\ref{pr:deficit}, because their lower bounds use the same borrower variable. On difficult instances we divide at $x_j=q$, keeping $x_j\le q$ in one child and $x_j\ge q$ in the other. Along a decreasing chain the first inequality propagates forward, the second backward. Recompute the cap $c'$ and chords on the smaller box. The old variable still measures the shortfall from $c$, so its new formula is $c-c'$ plus the shortfall from $c'$. Both children include the boundary. Positive lower bounds at every leaf give a positive lower bound at the root.
+
+\subsection*{Inequalities for adjacent horizons}
+
+For \eqref{factor} use both sides of the deficit bounds. Let $b$ be the balance immediately before an $h$-window and $m$ its floor. If $m-b$ is of known sign, $e=(m-b)_+$ is affine in these two quantities. Otherwise use $e\ge0$, $e\ge m-b$ and $e\le H$ where $H$ is the cap on $m$ less the lower bound on $b$. Each candidate $z$ for the minimum, including the cap, gives the additional inequality
+\[
+ (H-A)e\le H(z-b-A),
+ \qquad A=\min(0,\text{lower bound on }z-\text{upper bound on }b).
+\]
+If $e=0$ the right side is nonnegative. If $e>0$, then $e\le z-b$ and $e\le H$, proving the inequality. A window starting without a draw has $e=0$. We also impose \eqref{packing}. With the auxiliary inequality $d\Delta_h\le0$ the objective $dE_h-d\Delta_h$ is exactly $-d\Delta_{h+1}$ on the actual paths. The next step removes that auxiliary inequality and produces a comparison valid on the entire feasible set.
+
+\subsection*{A checkable lower bound}
+
+Write $X$ for all variables, $L\le X\le U$ for their boxes, $A X\le f$ for the inequalities and $\alpha+c^\top X$ for the objective. Given arbitrary nonnegative row weights $\pi$, put $g=c+A^\top\pi$. Every feasible point satisfies
+\begin{equation}\label{prices}
+ \alpha+c^\top X
+ \ \ge\ \alpha-\pi^\top f+\sum_j\min(g_jL_j,g_jU_j).
+\end{equation}
+Indeed, adding $\pi^\top(AX-f)$ can only lower the value on a feasible point. The box minimum then separates by coordinate. For an adjacent comparison retain the weight $\lambda_h$ of the auxiliary inequality on the \emph{left} side, adding $\lambda_h d\Delta_h$ to the objective. Apply the same argument to the other inequalities. The right side in \eqref{prices} is unchanged, and there is no longer any sign condition on $\Delta_h$.
+
+The checker uses denominator $10^9$ for coefficients and weights. It rounds the multipliers of the nonnegative summands in \eqref{secant} and its replacements upward. In the inequality for $e$ it divides by $H$ and rounds the coefficient of $e$ downward. The combined calculation in \eqref{prices} then has denominator $10^{18}$ and uses unbounded integers. With an integer objective we take the ceiling. For \eqref{factor}, which has a rational left side, the recorded strict lower bound is the ceiling minus one. Thus the sign tests require no assertion of optimality or assumption about numerical solver tolerances.
+
+The first check uses just the separate envelope comparisons. For the remaining signs and the numerical intervals at 93 closes, the archive supplies 89 price certificates, with 832 leaves in total. One certificate can consist of a single price vector. The adjacent comparisons have their own 191 vectors. The individual share bounds use 26 further certificates, including a two-leaf tree for $h=434$. Four more price vectors bound the mean age difference. The program rebuilds every row used by the prices from the extracts, checks both branches at every division and reports the resulting lower bounds.
+
+\subsection*{Recovery and verification of complete histories}
+
+For the interior ambiguity ranges we start from two feasible schedules, fixing mixed spells. Between their chain vectors $x$ and $x'$ we evaluate
+\[
+ x_j+\left\lfloor\frac{k(x'_j-x_j)}{2^{45}}\right\rfloor,\qquad
+ 0\le k\le2^{45}.
+\]
+The denominator and the integer $k$ are devices for storing the witnesses. A bracketing search uses opposite signs at the endpoints and requires no monotonicity in $k$. Near zero we vary two borrower balances in opposite directions on one date. The score as a function of that transfer is piecewise linear. Its breakpoints occur when a moved balance meets the smallest other balance in one of its windows. We test integer transfers on those pieces and retain the successful choices. We check every resulting chain and disclosure after rounding.
+
+Theorem~\ref{th:project} supplies the individual loan histories. The opening sets in Table~\ref{tab:calendar} use directly stored loan schedules, allowing the mixed loans to change from one set to another. For a direct verification, begin each loan at its disclosed face, apply its listed reductions and remove it on the reported final payment date. Check every anchor across all programs and every retained weekly restriction. Sum primary balances by borrower, compute the rolling minima again from the individual histories and compare the resulting differences to the projected calculation. The verifier also compares the loan balances of the two opposite-sign schedules at every close, including closes with no further change of principal.
+
+To construct an exact tie in the share comparison we first adjust balances away from the binding windows to set the two annual totals. On a linear piece of the resulting score, two transfers within districts change $16P_{2h}-67P_{1h}$ by $av+bw$ for known integers $a,b$ and transfer amounts $v,w$ in cents. We solve this equation for the required correction, then check that both transfers lie within the proposed piece. A second solution places the score just below zero. Raising one of the transfers by a cent gives a positive score. For instance, at $h=427$ the coefficients 1139 and 1888 give a tie with $(v,w)=(240,-147)$ from a starting score of 4176. The pair $(-491,294)$ gives $-1$, and $(-490,294)$ gives 1138. The three histories have identical annual totals as well as identical district totals at each close.
+
+For Section~\ref{sec:joint} we use two copies of the borrower chains. We equate the totals for each district and close, then look for a large contrast using several horizons at once. We fix the same mixed and late spells in both copies. We restore equality in cents by small adjustments to the chain coordinates, as suggested by Corollary~\ref{cor:round}. The proof uses the final checked loan schedules and is independent of the objective used in the search.
+
+With the full replay option the checker verifies the 193 weekday triples for amounts, the 42 minimal calendar cases and the 60 event-calendar triples for shares. Each triple contains a separate witness of exact equality. All sign assertions in this paper refer to the specified model and the archived vintage of the records.
 
 \section*{Acknowledgment}
-I set the research objective and requested reproducible calculations. Astra, an AI assistant from OpenAI, selected the question, assembled the public data, developed the arguments and software, carried out the computations and wrote the paper.
+I set the research objective and asked for reproducible calculations. For this revision I asked that the earlier results be strengthened on the original question. Astra, an AI assistant from OpenAI, selected the specific question, assembled the public data, developed the arguments and software, constructed and checked the certificates, and wrote the paper.
 
-\begin{thebibliography}{9}
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{roll}
+Felix P. Ackon and Huberto M. Ennis.
+\href{https://www.richmondfed.org/-/media/RichmondFedOrg/publications/research/economic_quarterly/2017/ennis.pdf}{The Fed's Discount Window: An Overview of Recent Data}.
+\emph{Economic Quarterly} 103 (2017), 37--79.
 \bibitem{stigma}
 Olivier Armantier, Marco Cipriani and Asani Sarkar.
 \href{https://www.newyorkfed.org/medialibrary/media/research/staff_reports/sr1137.pdf}{Discount Window Stigma After the Global Financial Crisis}.
@@ -348,17 +800,47 @@ Board of Governors of the Federal Reserve System.
 \bibitem{h41}
 Board of Governors of the Federal Reserve System.
 \href{https://www.federalreserve.gov/datadownload/Choose.aspx?rel=H41}{H.4.1, Factors Affecting Reserve Balances}.
-Data Download Program, series \texttt{RESPPALDP\_N.WW} and \texttt{RESPPALDP\_XAW\_N.WW}.
+Data Download Program. For primary credit we use the Wednesday series RESPPALDP\_N.WW and the weekly mean RESPPALDP\_XAW\_N.WW.
 
 \bibitem{table}
 Board of Governors of the Federal Reserve System.
 \href{https://www.federalreserve.gov/releases/h41/20240208/}{H.4.1, Factors Affecting Reserve Balances}.
 8 February 2024, Table~1, primary credit row and column conventions.
 
+\bibitem{calendar}
+Board of Governors of the Federal Reserve System.
+\href{https://www.federalreserve.gov/aboutthefed/chapter-6-reporting-requirements.htm}{Financial Accounting Manual for Federal Reserve Banks}.
+Chapter 6, paragraph 60.52.
+
+\bibitem{juneteenth}
+Board of Governors of the Federal Reserve System.
+\href{https://www.federalreserve.gov/supervisionreg/caletters/caltr2112.htm}{Supervisory Expectations for Supervised Institutions Regarding Juneteenth Federal Holiday and Certain Provisions of Regulation Z}.
+CA 21-12, 2021.
+
+\bibitem{rates}
+Mark Carlson and Mary-Frances Styczynski.
+\href{https://doi.org/10.17016/FEDS.2025.015}{Discount Window Borrowing and the Role of Reserves and Interest Rates}.
+Finance and Economics Discussion Series 2025-015, Board of Governors of the Federal Reserve System, February 2025.
+
+\bibitem{dwd}
+Federal Reserve Banks.
+\href{https://www.frbservices.org/central-bank/lending-central-discount-window/dwd-feature-guide/}{Discount Window Direct (DWD) Feature Guide}.
+Availability of advance and payment requests.
+
 \bibitem{faq}
 Federal Reserve Banks.
 \href{https://www.frbdiscountwindow.org/RightNavPages/Getting-Started.aspx}{Discount Window, Getting Started}.
 Question on prepayment of a multi-day advance.
+
+\bibitem{partition}
+Michael R. Garey and David S. Johnson.
+\emph{Computers and Intractability: A Guide to the Theory of NP-Completeness}.
+W. H. Freeman, 1979, Section 4.2 and problem SP15.
+
+\bibitem{kelly}
+Steven Kelly.
+\href{https://som.yale.edu/story/2024/weekly-fed-report-still-drives-discount-window-stigma}{Weekly Fed Report Still Drives Discount Window Stigma}.
+Yale Program on Financial Stability, 3 April 2024.
 
 \bibitem{rise}
 Helene Lee and Asani Sarkar.

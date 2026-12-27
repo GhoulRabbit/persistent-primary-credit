@@ -1,33 +1,54 @@
 # Persistent funding at the Federal Reserve discount window
 
-Zirun Nie · Qiuzhen College, Tsinghua University · Preprint v1.0 · 19 December 2026
+Zirun Nie · Qiuzhen College, Tsinghua University · Preprint v2.0 · 27 December 2026
 
-[Read the paper](paper.pdf) · [Permanent version](https://github.com/GhoulRabbit/persistent-primary-credit/tree/v1.0) · [Source](paper.tex) · [Replication](REPLICATION.md) · [Reproduction log](REPRODUCED.txt)
+[Paper](paper.pdf) · [Source](paper.tex) · [Interactive results](https://ghoulrabbit.github.io/persistent-primary-credit/) · [Replication](REPLICATION.md) · [Run record](REPRODUCED.txt) · [Citation](CITATION.cff)
 
-## Persistence of primary credit by borrower
+[Version 1.0, 19 December 2026](https://github.com/GhoulRabbit/persistent-primary-credit/tree/v1.0) · [Version 2.0, 27 December 2026](https://github.com/GhoulRabbit/persistent-primary-credit/tree/v2.0)
 
-How much primary credit stayed with the same borrowers?
+## Persistence across contracts
 
-A bank repays an advance as another bank draws an identical amount. The facility's balance is uninterrupted even if neither borrower stays for long. We measure the minimum closing balance maintained by each ABA routing number over 93 calendar dates before adding the borrowers. No single ordinary advance in the comparison spans that window.
+For every repayment history consistent with the accounting model and the public records, the change in persistent primary credit from 2021 to 2022 switches sign **exactly twice** as the duration increases. The change in its share switches sign once. The mean age of an outstanding balance level falls by 54 to 83 days.
 
-The data allow partial prepayments. We derive simultaneous balance extrema from the draw records and tighten the bounds with the H.4.1 weekly averages and Wednesday levels.
+A bank repaying an advance on the day another draws the same amount leaves facility credit unchanged. The balance has moved to a different borrower. To capture continuity at the same institution, we take each routing number’s lowest primary credit balance over the last *h* daily closes and add the results across borrowers and reporting dates.
 
-| Reporting period | Same-borrower share over 93 closes |
-| --- | --- |
-| 2021, 52 weeks | 37.43% to 45.49% |
-| 2022, 52 weeks | 9.97% to 12.76% |
-| 7 March to 25 September 2024, 29 weeks | 16.81% to 29.44% |
+[Lee and Sarkar](https://libertystreeteconomics.newyorkfed.org/2023/01/the-recent-rise-in-discount-window-borrowing/) documented the 2022 increase. [Ackon and Ennis](https://www.richmondfed.org/-/media/RichmondFedOrg/publications/research/economic_quarterly/2017/ennis.pdf#page=22) identified 1,731 same-day renewals in their earlier sample. Only 302 preserved the amount. Our comparison allows changing principal, overlapping contracts and partial repayments at unreported dates.
 
-At most 5.01% of the 2021–22 rise in total dollar-days can be attributed to growth in the 93-close component. The fall in its share survives every single-identifier deletion by at least 8.72 percentage points. At 366 closes the increase in dollar-days reverses upon removing one identifier. The interval endpoints are outer bounds under the stated accounting conventions. No causal attribution or estimate of bank distress is made.
+## Identified changes
 
-## Replication
+The event calendar permits interim reductions on recorded activity dates through 8 March 2023. The weekday calendar also permits them on 41 weekdays with no recorded draw or exit. They coincide with weekday holidays in the Federal Reserve schedule.
 
-From a fresh copy run `python -B replicate.py rebuilt`. The offline calculation uses only the Python standard library. A cent-level ledger demonstrates joint feasibility. The [data directory](data) includes the Board download URLs and hashes, extracted records and the ledger certificate. See the [five result tables](results) and [instructions](REPLICATION.md) to rebuild from the original sources.
+| Comparison | Must rise | Must fall | Rise, fall and equality all possible |
+| --- | --- | --- | --- |
+| Amount, event calendar | 1–97 and 339–1003 | 161–222 | 98–160 and 223–338 |
+| Amount, weekday calendar | 1–88 and 339–1003 | 166–222 | 89–165 and 223–338 |
+| Share, every calendar | 434–1003 | 2–373 | 374–433 |
 
-I requested a reproducible study. Astra, an AI assistant from OpenAI, selected the question, assembled the data, developed the arguments and code, ran the calculations and wrote the preprint. See [CITATION.cff](CITATION.cff) for citation metadata.
+At one close the share is always one. At 1,004 closes and beyond both yearly amounts vanish. We identify the signs for all 2,199,023,255,552 choices of extra repayment dates. Just eleven dates determine which of [fifty maps](results/maps.csv) applies. The [full table](results/signs.csv) gives the exact opening and closure conditions.
 
-## 美联储贴现窗口借款的持续性
+At 93 closes, beyond the length of any single ordinary loan in the comparison, the event calendar forces an increase. This component accounts for more than 0.447% and less than 4.245% of the net expansion. Under the weekday calendar a fall is feasible. The [original single-borrower deletion checks](results/deletions.csv) still imply a share decline of at least 8.72 percentage points.
 
-美联储贴现窗口中有多少资金被持续借用？
+## Information left out by aggregate accounts
 
-两家银行先后借走同样的金额，贴现窗口总余额可以一直维持在高位。本文先按借款机构的 ABA 路由号码计算连续 93 个日终的最低余额，再加总。按这个口径，2021 年持续借款占比至少为 37.43%，2022 年至多为 12.76%。文章给出提前部分还款日期未公开时的上下界，以及与逐笔披露和周报同时相容的一份还款记录。
+At every ambiguous horizon, a pair of ledgers gives opposite signs while keeping every daily lending-district total fixed. The ledgers differ by one cent on two loans at one close. A third ledger gives exact equality.
+
+In a separate experiment [the same two ledgers](results/district_pairs.csv) disagree at 108 amount horizons and another 32 share horizons simultaneously, even with identical district totals. These are constructed possible histories under the paper’s model. The extra district totals in this experiment are hypothetical.
+
+For primary-only spells we give an exact projection onto daily borrower balances. With daily disclosure intervals the linear feasibility question reduces to a circulation. Testing any specified one of the three signs is strongly NP-complete in general, even with two successive loans per borrower, exact daily totals and consecutive reporting periods of equal length.
+
+## Reproduction
+
+Run these commands in a clean copy with Python 3.12, leaving assertions enabled.
+
+```sh
+python -B -S -E verify.py rebuilt --full
+python -B -S -E figures.py rebuilt
+```
+
+The standard-library checker reconstructs the constraints from 41,626 loan rows and 198 retained weekly reports, checks integer certificates and rebuilds [eighteen result files](results). The second command checks the five manuscript tables and the plotted coordinates. [Replication instructions](REPLICATION.md) include the source downloads, the optional solver and the interpretation of each file. [SHA256SUMS](SHA256SUMS) records the release files.
+
+I set the research objective and asked for reproducible calculations and stronger answers to the original question. Astra, an AI assistant from OpenAI, selected the specific question, assembled the public data, developed the arguments and software, constructed and checked the certificates, and wrote the paper.
+
+## 美联储贴现窗口的持续借款
+
+按同一借款机构连续维持的最低余额计算，从 2021 年到 2022 年，持续借款金额随期限延长依次呈上升、下降、再上升。每份满足模型与公开数据的账本都恰好转向两次。占比只转向一次，余额层级的平均持续时间缩短 54 至 83 天。按常规营业日计算，连续 93 个日终维持的金额确定上升，占总增量的 0.447% 至 4.245%。同一对账本即使逐个联储区的每日总额全部相同，仍能在 108 个期限上给出相反的金额方向，在另 32 个期限上给出相反的占比方向。

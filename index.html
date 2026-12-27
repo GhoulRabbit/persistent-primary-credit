@@ -4,7 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Persistent funding at the Federal Reserve discount window</title>
-<meta name="description" content="How much primary credit is uninterrupted for 93 closes at the same Federal Reserve discount window borrowers? Accounting bounds allow partial prepayments and use H.4.1 levels and weekly means.">
+<meta name="description" content="Federal Reserve discount window borrowing across successive advances. Exact changes in persistent primary credit at every duration with partially observed repayments.">
+<meta name="dateModified" content="2026-12-27">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ScholarlyArticle","name":"Persistent funding at the Federal Reserve discount window","author":{"@type":"Person","name":"Zirun Nie","affiliation":{"@type":"Organization","name":"Qiuzhen College, Tsinghua University"}},"datePublished":"2026-12-19","dateModified":"2026-12-27","version":"2.0","url":"https://ghoulrabbit.github.io/persistent-primary-credit/","encoding":{"@type":"MediaObject","encodingFormat":"application/pdf","contentUrl":"https://ghoulrabbit.github.io/persistent-primary-credit/paper.pdf"},"headline":"Persistent funding at the Federal Reserve discount window"}</script>
 <meta name="citation_title" content="Persistent funding at the Federal Reserve discount window">
 <meta name="citation_author" content="Nie, Zirun">
 <meta name="citation_publication_date" content="2026/12/19">
@@ -25,26 +27,138 @@ figure{margin:32px 0;padding:19px 0 25px;border-bottom:1px solid #b7c5be}figure 
 figcaption,footer,.meta{color:#435553}figcaption{margin-top:18px;font-size:14px}
 footer{margin-top:2em;padding-top:1.2em;font-size:14px}summary{cursor:pointer;color:#105648}code{font-size:15px;overflow-wrap:anywhere}
 @media(max-width:550px){.row{font-size:12px;gap:8px}main{padding-inline:18px}body{font-size:17px}}
-</style>
-</head>
+
+a,code,pre{overflow-wrap:anywhere}pre{white-space:pre-wrap;background:#f1f4ef;padding:15px;border-radius:4px}
+h2{color:#143a30}p.question{font-style:italic}
+.tool{font:16px/1.5 system-ui,sans-serif;border-block:1px solid #b7c5be;padding:18px 0 22px}
+.line,.buttons{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.tool input[type=range]{accent-color:#125646;width:100%;margin:19px 0}
+.tool input[type=number]{font:inherit;border:1px solid #839890;color:#143a30;border-radius:4px;max-width:7em;padding:4px 8px}
+.tool button{font:inherit;border-radius:4px;padding:.42em .75em;border:1px solid #196041;background:transparent;color:#125646;cursor:pointer}
+.tool button[aria-pressed=true]{color:white;background:#125646}
+.tool details{margin:16px 0}.options{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:6px 12px;padding-top:15px}
+.options label{cursor:pointer;white-space:nowrap}.options input{accent-color:#125646;margin-right:7px}
+output{display:grid;gap:7px}output span{display:flex;flex-wrap:wrap;justify-content:space-between;column-gap:.5em}
+output strong{color:#125646}#bands, .tool p{font-size:14px;color:#465954}
+:focus-visible{outline:3px solid #bf721c;outline-offset:3px}
+</style></head>
 <body><main>
-<header><div>Banking and monetary economics · Preprint 1.0</div>
+<header>
+<div>Banking and monetary economics · Preprint 2.0</div>
 <h1>Persistent funding at the Federal Reserve discount window</h1>
-<p class="meta">Zirun Nie &nbsp; · &nbsp; Qiuzhen College, Tsinghua University &nbsp; · &nbsp; 19 December 2026</p>
-<nav><a href="paper.pdf">Read the paper (PDF)</a><a href="https://github.com/GhoulRabbit/persistent-primary-credit/tree/v1.0">Version 1.0</a>
-<a href="https://github.com/GhoulRabbit/persistent-primary-credit/blob/v1.0/REPLICATION.md">Replication</a><a href="paper.tex">TeX source</a></nav></header>
-<h2>Credit growth at continuing borrowers</h2><p>How much of the rise stayed at the same banks?</p>
-<p>One bank repays an advance as another takes out the same amount. Aggregate credit stays constant. How much of the balance would still look uninterrupted if we followed each borrower separately?</p>
-<p>We measure the lowest primary credit balance at each routing number across 93 consecutive closes, then sum those amounts. This is longer than any single ordinary loan in the comparison. Partial prepayments are allowed. The loan records yield simultaneous extreme paths, which the Federal Reserve’s H.4.1 releases help narrow.</p>
+<p class="meta">Zirun Nie &nbsp; · &nbsp; Qiuzhen College, Tsinghua University<br>
+First posted 19 December 2026 &nbsp; · &nbsp; Revised <time itemprop="dateModified" datetime="2026-12-27">27 December 2026</time></p>
+<nav><a href="paper.pdf">Read the paper (PDF)</a><a href="paper.tex">TeX source</a>
+<a href="https://github.com/GhoulRabbit/persistent-primary-credit/tree/v2.0">Version 2.0</a><a href="https://github.com/GhoulRabbit/persistent-primary-credit/tree/v1.0">Version 1.0</a>
+<a href="https://github.com/GhoulRabbit/persistent-primary-credit/blob/v2.0/REPLICATION.md">Replication</a><a href="REPRODUCED.txt">Run record</a><a href="CITATION.cff">Citation</a></nav>
+</header>
+
+<h2>Continuity at the same borrower</h2>
+<p class="question">How much primary credit at the Federal Reserve discount window stayed with the same borrowers across successive advances?</p>
+<p>From 2021 to 2022, persistent primary credit grew at short horizons, fell at intermediate ones and grew again at long ones. Under the paper’s accounting assumptions <strong>every history consistent with the public records has exactly two sign changes</strong>. The change in the share of credit switches sign just once. The mean age of an outstanding balance level falls by 54 to 83 days.</p>
+<p>We take the lowest balance held by each borrower over the last <i>h</i> daily closes, then sum across borrowers and dates. A new loan can maintain the balance after an earlier loan expires. <a href="https://www.richmondfed.org/-/media/RichmondFedOrg/publications/research/economic_quarterly/2017/ennis.pdf#page=22">Ackon and Ennis</a> identified 1,731 renewals in their sample, only 302 for identical amounts. We study the <a href="https://libertystreeteconomics.newyorkfed.org/2023/01/the-recent-rise-in-discount-window-borrowing/">2022 rise documented by Lee and Sarkar</a>, allowing unobserved partial prepayments.</p>
+
+<section aria-labelledby="lookup" id="calculator" hidden>
+<h2 id="lookup">Changes by duration and repayment calendar</h2>
+<div class="tool">
+<div class="line"><label for="days">Consecutive closes</label>
+<input id="days" type="number" inputmode="numeric" min="1" max="1004" step="1" value="93"></div>
+<input id="slider" aria-label="Duration in closes" type="range" min="1" max="1004" value="93">
+<div class="buttons"><button type="button" id="event">Event calendar</button><button type="button" id="open">All weekdays</button></div>
+<details><summary>Choose individual extra payment dates</summary>
+<div class="options"><label><input type="checkbox" name="extra" value="0">12 Oct 2020</label>
+<label><input type="checkbox" name="extra" value="1">11 Nov 2020</label>
+<label><input type="checkbox" name="extra" value="2">26 Nov 2020</label>
+<label><input type="checkbox" name="extra" value="3">06 Sep 2021</label>
+<label><input type="checkbox" name="extra" value="4">20 Jun 2022</label>
+<label><input type="checkbox" name="extra" value="5">04 Jul 2022</label>
+<label><input type="checkbox" name="extra" value="6">05 Sep 2022</label>
+<label><input type="checkbox" name="extra" value="7">10 Oct 2022</label>
+<label><input type="checkbox" name="extra" value="8">11 Nov 2022</label>
+<label><input type="checkbox" name="extra" value="9">24 Nov 2022</label>
+<label><input type="checkbox" name="extra" value="10">26 Dec 2022</label></div>
+<p>Of 41 weekdays with no recorded activity, these eleven can change the sign map. The others may be set either way.</p></details>
+<output id="answer" aria-live="polite">
+<span>Amount <strong id="amount">Must rise</strong></span>
+<span>Share <strong id="share">Must fall</strong></span>
+<span id="bands">The amount transitions lie in 98–160 and 223–338 closes.</span>
+</output>
+</div>
+</section>
+<p>On the event calendar, unreported reductions are permitted on dates with draws or final repayments through 8 March 2023. The first amount transition lies in 98–160 closes, the second in 223–338. The transition in shares lies in 374–433. Beyond 1,003 closes both years have zero qualifying exposure. The <a href="https://github.com/GhoulRabbit/persistent-primary-credit/blob/v2.0/results/signs.csv">full classification</a> covers all 2,199,023,255,552 choices of extra repayment dates.</p>
+
+<h2>Balances that outlast a single loan</h2>
+<p>No ordinary advance in the comparison covers 93 closes. On the event calendar, growth in this component accounts for more than 0.447% and less than 4.245% of the expansion. If every weekday is allowed, both a decline and an increase are possible.</p>
 <figure><b>Share outstanding for at least 93 closes at the same borrower</b>
 <div class="row"><span>2021</span><div class="track" aria-hidden="true"><span style="margin-left:74.86%;width:16.12%"></span></div><span>37.43% – 45.49%</span></div>
 <div class="row"><span>2022</span><div class="track" aria-hidden="true"><span style="margin-left:19.94%;width:5.58%"></span></div><span>9.97% – 12.76%</span></div>
 <div class="row"><span>2024 part</span><div class="track" aria-hidden="true"><span style="margin-left:33.62%;width:25.26%"></span></div><span>16.81% – 29.44%</span></div>
 <figcaption>Each line shows an outer bound on a scale from 0% to 50%. The first two periods contain 52 reporting weeks each. The last period runs from 7 March through 25 September 2024.</figcaption></figure>
-<p>At most 5.01% of the net increase in credit from 2021 to 2022 came from growth in the 93-close component. Its share fell by at least 8.72 percentage points after any one identifier was removed. At 366 closes the dollar-day comparison changes direction if a single large borrower is left out.</p>
-<h2>Verification of the calculation</h2>
-<p>Run <code>python -B replicate.py rebuilt</code> in a copy of the <a href="https://github.com/GhoulRabbit/persistent-primary-credit/archive/refs/tags/v1.0.zip">versioned files</a> to verify a possible repayment history and rebuild <a href="https://github.com/GhoulRabbit/persistent-primary-credit/tree/v1.0/results">all five tables</a>. The <a href="REPRODUCED.txt">offline check</a> uses Python’s standard library. Source records are public through the <a href="https://www.federalreserve.gov/regreform/discount-window.htm">Board’s loan disclosures</a> and <a href="https://www.federalreserve.gov/datadownload/Choose.aspx?rel=H41">H.4.1 series</a>.</p>
-<section lang="zh-CN"><h2>美联储贴现窗口借款的持续性</h2><p>美联储贴现窗口中有多少资金被持续借用？</p><p>如果两家机构轮流借款，贴现窗口的总余额就可能连续多日维持在高位。把每家机构连续 93 个日终都保有的余额相加，持续借款占比在 2021 年至少为 37.43%，2022 年至多为 12.76%。逐一剔除任一借款编号后，降幅仍至少有 8.72 个百分点。</p></section>
-<details><summary>Cite this preprint</summary><p>Nie, Zirun (2026). <i>Persistent funding at the Federal Reserve discount window</i>. Version 1.0, Qiuzhen College, Tsinghua University. <a href="https://github.com/GhoulRabbit/persistent-primary-credit/tree/v1.0">Permanent version</a> · <a href="CITATION.cff">Citation file</a></p></details>
-<footer>I set the research objective. Astra, an AI assistant from OpenAI, selected the question, assembled the public data, developed the arguments and software, ran the calculations and wrote the preprint. <a href="https://github.com/GhoulRabbit/persistent-primary-credit">Repository</a></footer>
-</main></body></html>
+<h2>Identical district totals</h2>
+<p>At every ambiguous horizon, moving one cent between two loans on one date can reverse the sign without changing any district’s daily total. A third history gives a tie. In a separate example, the same two histories with identical district totals give opposite signs at <strong>108 amount horizons and 32 share horizons</strong>. The district disclosures in this comparison are hypothetical.</p>
+
+<h2>Verification</h2>
+<p>The <a href="https://github.com/GhoulRabbit/persistent-primary-credit/archive/refs/tags/v2.0.zip">source archive</a> contains the extracts, the certificates and <a href="https://github.com/GhoulRabbit/persistent-primary-credit/tree/v2.0/results">18 result files</a>. The checker uses the standard library in Python 3.12. It reconstructs 41,626 original loan rows and checks 198 weekly reports. The <a href="https://github.com/GhoulRabbit/persistent-primary-credit/blob/v2.0/REPLICATION.md">replication guide</a> covers the <a href="https://www.federalreserve.gov/regreform/discount-window.htm">loan disclosures</a> and <a href="https://www.federalreserve.gov/datadownload/Choose.aspx?rel=H41">H.4.1 records</a>.</p>
+<pre><code>python -B -S -E verify.py rebuilt --full
+python -B -S -E figures.py rebuilt</code></pre>
+
+<section lang="zh-CN"><h2>美联储贴现窗口的持续借款</h2>
+<p>美联储贴现窗口里，有多少主信贷在多笔贷款之间一直留在同一借款机构？</p>
+<p>按各家机构连续维持的最低余额计算，2021 至 2022 年的持续借款金额随期限延长依次呈上升、下降、再上升。每份与模型和公开记录相容的账本都恰好转向两次。占比只转向一次。余额层级的平均持续时间缩短 54 至 83 天。固定十二个联储区每天的总额，同一对账本仍可在 108 个期限上给出相反的金额方向，在另 32 个期限上给出相反的占比方向。</p></section>
+<details><summary>Cite this version</summary>
+<p>Nie, Zirun (2026). <i>Persistent funding at the Federal Reserve discount window.</i> Version 2.0. Qiuzhen College, Tsinghua University, 27 December. <a href="https://github.com/GhoulRabbit/persistent-primary-credit/tree/v2.0">https://github.com/GhoulRabbit/persistent-primary-credit/tree/v2.0</a></p></details>
+
+<footer>I set the research objective and asked for reproducible calculations and stronger answers to the original question. Astra, an AI assistant from OpenAI, selected the specific question, assembled the public data, developed the arguments and software, constructed and checked the certificates, and wrote the paper. <a href="https://github.com/GhoulRabbit/persistent-primary-credit">Repository</a> · <a href="SHA256SUMS">File checksums</a></footer>
+
+</main>
+<script>
+"use strict";
+const rules={"89":[[5,6,9]],"90":[[5,7,9],[6,9]],"91":[[5,9],[6,9]],"92":[[4,8,9],[5,9],[6,9],[7,9]],"93":[[5,6,7],[5,6,8],[9]],"94":[[5,6],[5,7],[9]],"95":[[5,7],[5,8],[6],[9]],"96":[[5],[6],[7],[9]],"97":[[4,8],[5],[6],[7],[8,10],[9]],"161":[[0],[1],[2],[3]],"162":[[0],[1,3],[2]],"163":[[0],[2]],"164":[[0],[2]],"165":[[0,3],[2]]};
+function rangeFor(active) {
+  let first=98, last=160;
+  for (const [s, terms] of Object.entries(rules)) {
+    if (terms.some(entry=>entry.every(j=>active.has(j)))) {
+      first=Math.min(first,+s);
+      last=Math.max(last,+s);
+    }
+  }
+  return [first,last];
+}
+function direction(h,a,b) {
+  const amount=h>1003?"0":h<a||h>=339?"+":h>b&&h<223?"-":"all";
+  const share=h===1||h>1003?"0":h<374?"-":h>=434?"+":"all";
+  return [amount,share];
+}
+const get=id=>document.getElementById(id);
+const names={"+":"Must rise","-":"Must fall","0":"Unchanged","all":"Rise, fall or tie"};
+const dates=Array.from(document.querySelectorAll("input[name=extra]"));
+const days=get("days"), slider=get("slider");
+function update() {
+  const active=new Set(dates.filter(x=>x.checked).map(x=>+x.value));
+  const [a,b]=rangeFor(active);
+  const [u,v]=direction(+slider.value,a,b);
+  get("amount").textContent=names[u];
+  get("share").textContent=names[v];
+  get("bands").textContent="The amount transitions lie in "+a+"–"+b+" and 223–338 closes.";
+  get("event").setAttribute("aria-pressed",String(active.size===0));
+  get("open").setAttribute("aria-pressed",String(active.size===dates.length));
+}
+function preset(state) {
+  dates.forEach(x=>x.checked=state);
+  update();
+}
+get("event").onclick=()=>preset(false);
+get("open").onclick=()=>preset(true);
+for (const item of dates) item.onchange=update;
+slider.oninput=()=>{days.value=slider.value;update();};
+days.oninput=()=>{
+  if(days.value&&days.validity.valid) {slider.value=days.value;update();}
+};
+days.onchange=()=>{
+  if(!days.value||!days.validity.valid) days.value=slider.value;
+};
+update();
+get("calculator").hidden=false;
+
+</script>
+</body></html>

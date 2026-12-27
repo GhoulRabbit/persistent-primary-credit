@@ -1,32 +1,128 @@
-Reproduction of persistent-primary-credit v1.0, 19 December 2026
-Python 3.12.14. The offline run used -E -B -S with no site packages or saved result files.
-The source run rebuilt three extracts from the archived Board downloads using openpyxl 3.1.5.
-All three files matched byte for byte. A fresh fit using NumPy 2.3.5 and SciPy 1.18.1 reproduced witness.csv.
-XeLaTeX rebuilt all 13 pages from paper.tex. All pages rendered identically at 108 dpi.
+Persistent funding at the Federal Reserve discount window
+Replication of version 2.0, 27 December 2026
 
+Offline run
+-----------
+CPython 3.12.14 on Windows, 64 bit. Assertions enabled. One fresh
+directory held the Python sources, data and nine compressed certificates.
+There were no previously computed results in that directory. The output
+directory was separate. Equivalent commands from the archive root are
+
+    python -B -S -E verify.py rebuilt --full
+    python -B -S -E figures.py rebuilt
+
+The full run took about 852 seconds on the machine used. Exit code 0.
+The source files, five inputs and nine compressed certificates in the clean
+copy matched the release byte for byte. All 18 new CSV files matched the
+distributed results byte for byte. The figure check reads the TeX source.
+
+All five tables and the pooled-balance figure agree with the regenerated values.
+
+The full run checked 89 amount certificates with 832 leaves, 191 adjacent
+inequalities, 26 share certificates, four mean-age bounds, four matched
+pairs and the minimal calendar cases. Full replay included all 759 loan
+histories in the 193 amount triples and 60 share triples. The checker
+uses integer arithmetic for the certificate comparisons. The displayed
+decimals in the log are summaries.
+
+Separate checks
+---------------
+The 23 Board workbooks and H.4.1 archive in the source cache matched all
+24 hashes in data/vintage.csv. Running extract.py with openpyxl 3.1.5
+on those inputs reproduced all four extracts byte for byte. A separate
+fit.py run with NumPy 2.3.5 and SciPy 1.18.1 found an optimal feasible
+solution with 137,479 coordinates. The resulting 4,236 interim changes
+reproduced witness.csv byte for byte. The archived witness was checked
+in cents. The optional floating-point fit is not used to prove a bound.
+
+A separate calculation with independently written code reconstructed the
+eight histories in the four matched pairs from the loan rows and checked
+their district totals, weekly reports, 1,003 horizons and mean ages. It
+also enumerated all 2,048 subsets of the eleven effective dates using
+the 42 opening and 28 closure conditions, reproducing the 50 map counts.
+This calendar cross-check takes the certified bounds as inputs. The
+offline run above checks the supporting inequalities.
+
+The page calculator was compared with the generated results through
+horizon 1,004 for every subset of effective dates, using Node.js 24.22.3.
+Verified 2056192 duration/calendar combinations and all 50 maps.
+
+A fresh XeLaTeX build with TeX Live 2024 matched the reference build in
+extracted text and grayscale renderings at 108 dpi on all 31 pages.
+Times New Roman and TeX Gyre Termes Math are embedded. PDF timestamps
+may differ.
+
+Standard output of the full offline check
+-----------------------------------------
 Five-close test: 10319 histories and 829 disclosure classes.
 Checked 41626 draw rows and 198 weeks, 4236 witness changes.
 Spell counts: {'pure': 18060, 'mixed': 57, 'late': 3}
+2021 1 272.3700 144.1051 244.3681 253.5592 272.2225 275.4957 277.4901 0.0000 252.0547 275.4957 253.5592 275.4957 pct 93.0315 101.2152
+2021 31 272.3700 65.0958 155.4875 162.1512 169.7032 174.3080 175.0368 0.0000 160.5210 174.3080 162.1512 174.3080 pct 59.4937 64.0396
+2021 93 272.3700 39.0880 87.0246 102.0384 118.4023 123.8049 123.8270 0.0000 100.9549 123.8049 102.0384 123.8049 pct 37.4381 45.4851
+2021 181 272.3700 27.4754 63.4628 66.1166 72.7684 77.4024 77.4024 0.0000 65.5400 77.4024 66.1166 77.4024 pct 24.2583 28.4371
+2021 183 272.3700 27.3055 63.2608 65.4629 71.7975 76.4112 76.4112 0.0000 64.8926 76.4112 65.4629 76.4112 pct 24.0185 28.073
+2021 366 272.3700 0.4980 7.7284 7.7284 23.1311 23.4214 23.4214 0.0000 6.9964 23.4214 7.7284 23.4214 pct 2.8356 8.6049
+2022 1 1140.3210 848.6185 932.0057 1022.5619 1140.1551 1156.5741 1163.5427 3.1837 1020.8544 1156.5741 1022.5619 1156.5741 pct 89.6588 101.4415
+2022 31 1140.3210 213.9561 310.1583 330.4914 403.3354 416.6508 418.3531 0.6001 329.1562 416.6508 330.4914 416.6508 pct 28.9777 36.5439
+2022 93 1140.3210 95.7150 111.1851 113.7276 139.9235 145.4180 145.4330 0.0000 113.1776 145.4180 113.7276 145.4180 pct 9.9717 12.7544
+2022 181 1140.3210 49.3460 54.4152 54.4152 61.4073 65.7688 65.7688 0.0000 54.0439 65.7688 54.4152 65.7688 pct 4.7712 5.7685
+2022 183 1140.3210 48.8040 53.8212 53.8212 60.5076 64.8128 64.8128 0.0000 53.4419 64.8128 53.8212 64.8128 pct 4.7191 5.6846
+2022 366 1140.3210 25.5100 28.9424 28.9424 32.2540 33.0500 33.0500 0.0000 27.9616 33.0500 28.9424 33.0500 pct 2.5377 2.8988
+2024 1 1009.4840 331.3958 846.8013 884.9557 1009.3825 1033.4100 1039.1492 3.3749 883.4320 1033.4100 884.9557 1033.4100 pct 87.6554 102.3804
+2024 31 1009.4840 96.8801 459.6649 483.0430 595.5183 633.3902 634.0602 1.3972 481.8232 633.3902 483.0430 633.3902 pct 47.8457 62.7503
+2024 93 1009.4840 69.9718 166.4219 169.7925 242.5814 297.1336 297.3881 0.1957 168.9484 297.1336 169.7925 297.1336 pct 16.818 29.4372
 Delete-one minimum share gap 93 2156 2013 8.7235
 Delete-one minimum share gap 181 2156 2013 4.8036
 Delete-one minimum share gap 183 2156 2013 4.7897
 Delete-one minimum share gap 366 2156 2013 -0.9239
 366 closes: removal of unit 1035 reverses the dollar-day comparison.
+Pool 2021 31 206.938 226.3567 222.3464 189.18 205.1263 75
+Pool 2021 93 197.1931 220.4655 215.5577 170.8564 195.813 75
+Pool 2021 181 197.0904 220.4655 215.5577 170.8564 195.8093 75
+Pool 2021 183 197.0904 220.4655 215.5577 170.8564 195.8093 75
+Pool 2022 31 507.0812 657.4089 646.15 426.4315 505.1702 170
+Pool 2022 93 292.1622 388.925 383.8375 238.7528 290.6326 170
+Pool 2022 181 130.3545 164.8363 163.4002 111.6742 129.3529 170
+Pool 2022 183 129.2696 161.704 160.3674 110.4918 128.2724 170
+Pool 2024 31 644.1107 810.5738 777.1299 579.7026 641.9728 94
+Pool 2024 93 394.9113 524.5188 494.7299 354.9291 392.757 94
 Exact ledger and interval checks passed.
-5 result tables reproduced byte for byte.
-
-SHA-256 of the data, programs and results
-24269244585cb8c5f77cf92706d663f93d9fc96bd85b2f7c784678a97eb5a92c  analysis.py
-1645e8d43b3ca35b7ef4c4686d985c9ba8fd3eb194ea163f70bf77024c83a993  data/advances.csv
-f3190aa3a1bbdbdc59475dd766af681c9e5cd94c1758042e19503c1488c1234f  data/h41.csv
-fadd91af922a1ad972795d6ac76c8cb2c581f51c810c7f22053d65f2dc77e362  data/vintage.csv
-9406cf9432dd3479c9d91f7a2c5a724b8cc75b2f7ce28ffafcc459bfe8a7e1a1  data/witness.csv
-883d10c830d8be8ec79d7c1af77b59bd06f4247eb0d764062f09c12b7fac7eb9  extract.py
-8dfb53755b2a481e0589dba1e523771641c2edf2bf0000bf6c0795b42cadabb8  fit.py
-a3c8c02f84f4c1350cd8249301888c394a739b381a618380d96900aaf07c012c  ledger.py
-38e6eda178eefea9badc9dcba0e338e8f8ddbec7e72159bf2b307f8f23c351d7  replicate.py
-7069b05c92149198af90e5d65f537406988bac71f876b517e3a6e024f9028878  results/deletions.csv
-040f6edf9bc44cf987a5e09091f82aee67419652f40711256b4b41937b3ef6e6  results/periods.csv
-35ac906cd36c2fda3c821addebd6bd8963f090f5d286e4d0c12bb7070fe3d857  results/persistence.csv
-59e8ee15e4fd494e2145e6e5feff2798beab1d7cc6ff893ea74e7d9070a48416  results/pooled.csv
-44fbc45a48ae8661df2fc6d2cadc94ecdbd749ddace976f32909c0f9b4269b9e  results/units.csv
+Checked 41626 draw rows and 198 weeks, 4236 witness changes.
+Spell counts: {'pure': 18060, 'mixed': 57, 'late': 3}
+89 certificates, 832 leaves.
+Verified 191 adjacent-horizon inequalities.
+Verified age bounds, strict slopes, support and concave order.
+Verified mean age under the weekday calendar.
+Verified mean age under the event calendar.
+Verified four matched pairs, including simultaneous reversals at 108 amount and 32 share horizons.
+42 minimal calendars replayed from loan rows.
+Verified 10 of 193 triples
+Verified 20 of 193 triples
+Verified 30 of 193 triples
+Verified 40 of 193 triples
+Verified 50 of 193 triples
+Verified 60 of 193 triples
+Verified 70 of 193 triples
+Verified 80 of 193 triples
+Verified 90 of 193 triples
+Verified 100 of 193 triples
+Verified 110 of 193 triples
+Verified 120 of 193 triples
+Verified 130 of 193 triples
+Verified 140 of 193 triples
+Verified 150 of 193 triples
+Verified 160 of 193 triples
+Verified 170 of 193 triples
+Verified 180 of 193 triples
+Verified 190 of 193 triples
+All 193 one-cent reversals and ties checked. Full replay.
+Verified 1003 horizons and the zero tail for all 2199023255552 calendars.
+Effective dates: 2020-10-12 2020-11-11 2020-11-26 2021-09-06 2022-06-20 2022-07-04 2022-09-05 2022-10-10 2022-11-11 2022-11-24 2022-12-26
+Verified share witnesses through 383
+Verified share witnesses through 393
+Verified share witnesses through 403
+Verified share witnesses through 413
+Verified share witnesses through 423
+Verified share witnesses through 433
+Verified all 60 share reversals and ties. Full replay.
