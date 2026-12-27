@@ -2,11 +2,15 @@
 
 ## Offline calculation
 
-Use the [v2.0 source archive](https://github.com/GhoulRabbit/persistent-primary-credit/archive/refs/tags/v2.0.zip) and Python 3.12.14. The interpreter’s standard library is sufficient. Keep assertions enabled. From the extracted root run
+Use the [v2.1 source archive](https://github.com/GhoulRabbit/persistent-primary-credit/archive/refs/tags/v2.1.zip) and Python 3.12.14. The interpreter’s standard library is sufficient. Keep assertions enabled. From the extracted root run
 
 ```sh
 python -B -S -E verify.py rebuilt --full
 python -B -S -E figures.py rebuilt
+python -B -S -E joint/verify_joint.py .
+python -B -S -E joint/verify_ties.py .
+python -B -S -E joint/more_disclosure.py .
+python -B -S -E joint/one_day.py .
 ```
 
 The output directory must be empty or new. The script first verifies the three-loan exhaustive test, reconstructs each balance in cents from the certificate, and checks the anchors and the two rounding conditions in every retained week. It then derives the bounds from the disclosures. The first command reads the extracts and compressed certificates and builds 18 CSV files without reading published results or external services. The second command checks all five tables and the figure coordinates in the TeX source. An optional second argument to figures.py writes the regenerated TeX to a new file. Run XeLaTeX until references stabilize with Times New Roman and TeX Gyre Termes Math installed.
@@ -25,6 +29,16 @@ print("All 18 files agree.")
 ```
 
 The [log](REPRODUCED.txt) records the files used for the published run. The printed diagnostics express amounts in billions of dollar-days. All tables store amounts in **integer cent-days** unless a column explicitly uses different units. Divide by 100,000,000,000 for billions of dollar-days. The level and mean in the input H.4.1 table are in millions of dollars.
+
+## Joint sign profiles and the two missing balances
+
+The last four commands check Section 7 independently of the original Python modules. The joint programs read the loan, district and H.4.1 extracts and the two histories in certs/matching.json.gz. They use no precomputed horizon totals. They reconstruct all relevant window minima and certify the rounding margins and exact transfers. The paper proves the projection, rounding and single-crossing results used to interpret these certificates.
+
+The [joint replication guide](joint/README.md) describes the control tables and verification programs. [one_day.csv](joint/one_day.csv) lists 61 disjoint intervals of integer-cent transfers, including the singleton tie at 1,851,617,130 cents. The last command checks the file byte for byte. To regenerate it from the loans without reading the distributed table, give a new output path as the second argument.
+
+```sh
+python -B -S -E joint/one_day.py . alternative.csv
+```
 
 ## Inputs and conventions
 
@@ -80,4 +94,4 @@ The nine files in [certs](certs) are gzip-compressed JSON. Loan histories use th
 | [units.csv](results/units.csv) | Contributions by identifier, year and horizon. A missing unit at a given horizon contributes zero. |
 | [deletions.csv](results/deletions.csv) | Minimum certified share gap after any one deletion. A negative lower bound leaves the comparison open. |
 
-[Version 1.0](https://github.com/GhoulRabbit/persistent-primary-credit/tree/v1.0) remains available with its original calculations. [Version 2.0](https://github.com/GhoulRabbit/persistent-primary-credit/tree/v2.0) adds the full horizon and calendar classifications, paired histories, age results, projection, complexity and certificate checks.
+[Version 1.0](https://github.com/GhoulRabbit/persistent-primary-credit/tree/v1.0) remains available with its original calculations. [Version 2.0](https://github.com/GhoulRabbit/persistent-primary-credit/tree/v2.0) adds the full horizon and calendar classifications, paired histories, age results, projection, complexity and certificate checks. [Version 2.1](https://github.com/GhoulRabbit/persistent-primary-credit/tree/v2.1) adds joint crossing positions, exact integer transfers, partial disclosure of borrower balances and the two-cell calculation.

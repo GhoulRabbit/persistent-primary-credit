@@ -1,0 +1,84 @@
+Joint sign profiles, version 2.1, 27 December 2026
+
+CPython 3.12.14 with assertions enabled and third-party packages disabled.
+The fresh root held only three Board extracts, the two-history archive,
+and the new checking programs and certificate inputs. No results table
+or original replication modules were installed. The last two commands
+first created one_day.csv in that copy and then checked it. The new
+file also matched the distributed CSV byte for byte.
+
+python -B -E -S joint/verify_joint.py .
+Checked the two source histories, 41,626 loans and 198 retained weeks.
+Common disclosure: 110,673 of 111,898 positive borrower-date balances.
+Hidden cells: 1,225, borrowers: 67, dates: 353.
+District-date controls: 473 annual denominators in cent-days: 27221196587310 114014460105567
+Checked separability of all relevant windows.
+Variable windows: 151015 distinct grouped expressions: 6176
+Distinct strict triples: 33609
+Smallest margins in the three integer scales: 421795055 325662978 26903406927662014075596
+Conservative rounding allowances: 319434752 319434752 22557788484623152330752
+Ranges: [(102, 149), (223, 284), (379, 411)]
+All 5,355 triples in [121,141] x [236,252] x [379,393] occur.
+Fixed-length binary disclosure lower bound: 16 bits
+
+python -B -E -S joint/verify_ties.py .
+Checked the two source histories, 41,626 loans and 198 retained weeks.
+Common disclosure: 110,673 of 111,898 positive borrower-date balances.
+Hidden cells: 1,225, borrowers: 67, dates: 353.
+District-date controls: 458 annual denominators in cent-days: 27221196587310 114014460105567
+Checked integer transfer capacities: 2599999997 99999998 7465632799
+Checked linear responses and unchanged later comparisons.
+Checked coprime coefficients and sufficient room for integer repair.
+Checked separability of all relevant windows.
+Variable windows: 143578 distinct grouped expressions: 6015
+Distinct profiles with one exact amount tie: 32419
+Together with the 33,609 strict profiles: 66028
+
+python -B -E -S joint/more_disclosure.py .
+Checked the two source histories, 41,626 loans and 198 retained weeks.
+Common disclosure: 110,840 of 111,898 positive borrower-date balances.
+Hidden cells: 1,058, borrowers: 65, dates: 345.
+District-date controls: 400 annual denominators in cent-days: 27221196587310 114014460105567
+Checked separability of all relevant windows.
+Variable windows: 150586 distinct grouped expressions: 6105
+Strict profiles: 33400
+Checked the two source histories, 41,626 loans and 198 retained weeks.
+Common disclosure: 110,840 of 111,898 positive borrower-date balances.
+Hidden cells: 1,058, borrowers: 65, dates: 345.
+District-date controls: 385 annual denominators in cent-days: 27221196587310 114014460105567
+Checked integer transfer capacities: 2599999997 99999998 7465632799
+Checked linear responses and unchanged later comparisons.
+Checked coprime coefficients and sufficient room for integer repair.
+Checked separability of all relevant windows.
+Variable windows: 143149 distinct grouped expressions: 5944
+Profiles with a first amount tie: 32209
+Total distinct profiles: 65609
+
+python -B -E -S joint/one_day.py . joint/one_day.csv
+Checked the two source histories, 41,626 loans and 198 retained weeks.
+Common disclosure: 110,673 of 111,898 positive borrower-date balances.
+Hidden cells: 1,225, borrowers: 67, dates: 353.
+District-date controls: 473 annual denominators in cent-days: 27221196587310 114014460105567
+Unreported cells: 2020Q2-142 and 2020Q2-1674 on 30 June 2020.
+Exact number of integer histories: 3466904001
+amount horizons with a sign reversal: 224 through 255
+share horizons with a sign reversal: 380 through 406
+Only exact interior tie: ('amount', 244, 1851617130)
+Exact number of sign profiles: 60 strict and one with a tie.
+Difference in mean-age declines: 1729291715200/907373219577 days.
+
+python -B -E -S joint/one_day.py .
+Checked the two source histories, 41,626 loans and 198 retained weeks.
+Common disclosure: 110,673 of 111,898 positive borrower-date balances.
+Hidden cells: 1,225, borrowers: 67, dates: 353.
+District-date controls: 473 annual denominators in cent-days: 27221196587310 114014460105567
+Unreported cells: 2020Q2-142 and 2020Q2-1674 on 30 June 2020.
+Exact number of integer histories: 3466904001
+amount horizons with a sign reversal: 224 through 255
+share horizons with a sign reversal: 380 through 406
+Only exact interior tie: ('amount', 244, 1851617130)
+Exact number of sign profiles: 60 strict and one with a tie.
+Difference in mean-age declines: 1729291715200/907373219577 days.
+All 61 intervals agree byte for byte with one_day.csv.
+
+All five commands exited successfully. All input and output bytes agree.

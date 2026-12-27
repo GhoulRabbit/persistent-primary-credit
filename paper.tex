@@ -32,11 +32,11 @@
 {\fontsize{19bp}{23bp}\selectfont\bfseries Persistent funding at the Federal Reserve\\ discount window\par}
 \vspace{6pt}{\large Zirun Nie\par}
 {\small Qiuzhen College, Tsinghua University\par}
-\vspace{3pt}Version 2.0, 27 December 2026
+\vspace{3pt}Version 2.1, 27 December 2026
 \end{center}
 
 \noindent\textbf{Abstract.}
-For every repayment history consistent with our model and the public accounts, the 2021--22 change in persistent primary credit at the Federal Reserve discount window switches sign exactly twice. As the required duration at the same borrower increases, the amount rises, falls and rises again. On the regular business-day calendar the transition bands are 98--160 and 223--338 daily closes. The change in the share switches sign once, at 374--433 closes. Mean balance age falls by 54 to 83 days. We determine the attainable signs at every duration under all subsets of 41 additional payment dates. At each ambiguous duration a one-cent transfer between loans can reverse the sign while preserving every district's daily totals. One fixed pair of histories with matching district totals disagrees at 108 amount horizons and 32 share horizons. The proof tracks the disjoint balance levels sustained from different starting dates.
+For every repayment history consistent with our model and the public accounts, the 2021--22 change in persistent primary credit at the Federal Reserve discount window switches sign exactly twice. As the required duration at the same borrower increases, the amount rises, falls and rises again. On the regular business-day calendar the transition bands are 98--160 and 223--338 daily closes. The change in the share switches sign once, at 374--433 closes. Mean balance age falls by 54 to 83 days. We determine the attainable signs at every duration under all subsets of 41 additional payment dates. At each ambiguous duration a one-cent transfer between loans can reverse the sign while preserving every district's daily totals. One fixed pair of histories with matching district totals disagrees at 108 amount horizons and 32 share horizons. Even if we disclose every district total and withhold just $1{,}058$ borrower-date balances at 65 institutions, there can be at least $65{,}609$ distinct sign profiles. Disclosing every individual loan balance except two on a single day can leave exactly 61 profiles. The proof tracks the disjoint balance levels sustained from different starting dates.
 
 \section{Persistence of primary credit by borrower}
 
@@ -45,6 +45,8 @@ Suppose a bank borrows \$100 million for eight weeks and pays it back on the day
 Primary credit at the Federal Reserve discount window averaged \$748 million over the 52 reporting weeks ending in 2021 and \$3.133 billion over the next 52. Lee and Sarkar \cite{rise} document the 2022 increase. They report that maturities of 16 to 90 days accounted for close to half the outstanding amount in the months they discuss. A contract's remaining maturity says how long it has to run. We study how long the borrower has already maintained the balance. A larger balance can reflect successive replacements of maturing funds by the same banks, or a series of short increases at different banks. These imply different amounts of funding that an individual institution would have had to replace had its access ended.
 
 We ask how much credit remained continuously present at each borrower. The duration matters. Requiring a week, half a year or a full year gives respectively an increase, a decrease and an increase. Those three observations leave open any number of additional reversals. We show that there are none. Our result allows uncertainty about when banks paid down outstanding principal, and the same inequalities work across all repayment calendars considered here.
+
+How much more information would fix the locations of these reversals? In \href{https://github.com/GhoulRabbit/persistent-primary-credit/tree/v2.0}{version 2.0} we gave two histories with the same district totals and ranges for the individual crossing positions. Section~\ref{sec:joint} now studies their joint variation. Even revealing every district's daily total, every zero and $52{,}824$ of the $53{,}882$ positive borrower balances by date through the second reporting period can leave more than $2^{16}$ possible sign profiles. The undisclosed cells in this example are chosen explicitly. Every later balance is fixed. A second calculation isolates two loan balances on a single day. The missing split on 30 June 2020 can affect a measure for 2021 because the window ending early in 2021 reaches back into 2020.
 
 For an institution identified by its reported ABA routing number, let $b_{it}$ be outstanding primary credit at the close of calendar day $t$. Write $W_t(h)=\{t-h+1,\ldots,t\}$ and $B_t=\sum_i b_{it}$. Over a set $Y$ of closing dates define
 \begin{equation}\label{metrics}
@@ -565,6 +567,152 @@ For amounts this contradicts \eqref{factor}, since the checker verifies $0<\lamb
 
 The numerical size of the remaining uncertainty also matters away from a change of sign. In a second pair with identical daily district totals the 93-close increase is 8.202 or 31.347 billion dollar-days. Their difference of more than 23.144 billion is over 70\% of the entire outer width in Table~\ref{tab:growth} for the event calendar. In another pair the decline in mean age is 78.397 or 66.838 closes. Even exact district totals can therefore leave a difference exceeding eleven days in the measured change in age.
 
+\Needspace{12\baselineskip}
+\subsection*{Joint positions of the three crossings}
+
+The two histories in Theorem~\ref{th:joint} show that many signs can change together. The ranges in that theorem leave open how far one crossing can move while the other two stay fixed. For example, we can move the first amount crossing from 121 to 141 while the second remains at 250 and the share crossing remains at 390. We call the sequence of pairs $(\operatorname{sgn}\Delta_h,\operatorname{sgn}G_h)$ over all positive integers $h$ the sign profile of a ledger. When the three transitions are strict, their positions determine this profile.
+
+\begin{theorem}[Joint crossing positions]\label{th:jointpositions}
+Keep the daily district totals of Theorem~\ref{th:joint}. On every calendar at least $33{,}609$ distinct triples of strict crossing positions are feasible with those same totals. They include every integer point of
+\[
+ [121,141]\ \times\ [236,252]\ \times\ [379,393].
+\]
+\end{theorem}
+
+\begin{proof}
+Let $A$ and $B$ be the two loan histories in Theorem~\ref{th:joint}. We construct real paths on the event calendar and then round them to cents. The construction uses fourteen parameters $k_1,\ldots,k_{14}$ in $\{0,\ldots,128\}$. Set $k_0=0$. A table assigns an index $j$ to each of 473 district-date pairs and zero to all remaining pairs. For each loan in that district at that close use the balance
+\[
+ \frac{(128-k_j)A+k_jB}{128},
+\]
+where $A$ and $B$ here denote the two balances on the same row.
+
+The coefficient is common to all primary loans in the district at the close, so its daily total is fixed. Mixed spells and spells with late payments are identical in the two histories. Thus the construction preserves balances reported at each draw, including those that combine several credit programs. A loan cannot increase between consecutive closes with a common index. Where the indices differ, we check that the smaller possible earlier balance is at least the larger possible later balance. On a date closed to interim repayment we also check equality. All draws and exits retain their prescribed values.
+
+The following reduction allows us to check the crossing positions without reconstructing every path separately. Consider one borrower and one window. At each close its balance is affine in one parameter. Take $U$ to be the smallest of the upper endpoints of these affine functions, where a fixed value has coincident endpoints. The window minimum always lies below or at $U$. We can therefore take the minimum of $U$ and just those functions whose lower endpoints are strictly below $U$.
+
+We apply this test to windows ending in either reporting period for
+\[
+ h\in[101,150]\ \cup\ [221,285]\ \cup\ [378,412].
+\]
+For each of the $151{,}015$ windows with a variable minimum, the retained functions all have \emph{one common index}. The same index need not work for different windows. After collecting identical expressions by period and horizon, there are $6{,}176$ distinct terms. We evaluate each at all 129 possible parameter values. The resulting sums give $128P_{rh}$ for period $r$ by adding a constant and at most fourteen table entries.
+
+\Needspace{12\baselineskip}
+Let $p=T_1$, $q=T_2$ in cent-days, common to the whole construction. Write
+\[
+ R=128\cdot3428\cdot364,
+ \qquad F_h=128P_{1h},\qquad H_h=128P_{2h}.
+\]
+For every listed triple $(a,b,c)$ and its parameter vector the checker verifies the following bounds. In each row the score at the given position exceeds the allowance, and at the next position it is below the negative of the allowance.
+\[
+\begin{array}{ccc}
+ \text{Position}&\text{Score at }h&\text{Allowance}\\
+ a&H_h-F_h&2R\\
+ b&F_h-H_h&2R\\
+ c&qF_h-pH_h&(p+q)R
+\end{array}
+\]
+
+The district totals are integral in cents. After subtracting the fixed spells we apply Corollary~\ref{cor:round} to the primary-only paths with these totals. Each borrower balance changes by less than a cent. The minimum on any window changes by at most the largest change on that window, so $R$ bounds the change of either scaled annual sum. The denominators stay fixed. All six comparisons therefore preserve their signs. Theorems~\ref{th:shape} and~\ref{th:age} locate the three strict crossings at the claimed positions.
+
+The files \textit{dates.csv} and \textit{positions.csv.gz} in the joint supplement give the indices and parameter vectors. The script \textit{verify\_joint.py} reads the two source histories and checks the inequalities. The certificate contains $33{,}609$ distinct triples, including the $21\cdot17\cdot15=5{,}355$ points of the displayed box. Each resulting history remains feasible on any larger calendar.
+\end{proof}
+
+Suppose a supplementary disclosure must identify all three positions whenever the crossings are strict. Even if the reader already knows every daily district total, any fixed-length binary message sufficient for this task requires at least 16 bits, since $2^{15}<33{,}609$. On the event calendar, 19 bits suffice by indexing the $64\cdot117\cdot61$ triples in the product of the three marginal ranges. This counts possible messages without assigning probabilities to the histories.
+
+
+\Needspace{10\baselineskip}
+\subsection*{Joint positions with an exact tie}
+
+The previous rounding argument preserves strict signs. At a proposed tie even a single cent can change the answer. To obtain exact equality we reserve three transfers with independent integer amounts, round the remaining paths and then use the transfers to remove the rounding error.
+
+\begin{theorem}[Joint sign profiles]\label{th:jointties}
+For the same district totals, there are at least $32{,}419$ further sign profiles in which the first amount transition has a tie and the other two transitions are strict. All $66{,}028$ profiles can occur on every calendar with the same additional disclosure of $110{,}673$ of the $111{,}898$ positive borrower-date balances and all zero balances. The remaining $1{,}225$ cells involve just 67 borrowers. A fixed-length binary disclosure identifying the full sign profile requires at least 17 additional bits.
+\end{theorem}
+
+\begin{proof}
+Start from the construction of Theorem~\ref{th:jointpositions}. Restore history $A$ for District 7 on 6 October 2022 and for District 2 on 14 December 2020 and 10--22 November 2020. The remaining 458 district-date assignments pass the same checks of feasibility and window minima. The integer balances at the restored closes and their immediate neighbors for the borrowers below are fixed under rounding, by the floor and ceiling restrictions in Corollary~\ref{cor:round}.
+
+Consider three independent transfers of $z_i$ cents, where $0\le z_i\le C_i$ and
+\[
+ (C_1,C_2,C_3)=(2{,}599{,}999{,}997,\ 99{,}999{,}998,\ 7{,}465{,}632{,}799).
+\]
+They alter only primary balances, preserving every district total.
+
+On 6 October, increase the balance of 1353 by $z_1$, reducing the balances of 686 and 1685 by the same total. Each can be reduced to one cent. On 14 December, transfer $z_2$ from 2162 to 2150. At each of these closes the affected borrowers have one loan apiece. The balances on adjacent dates give the stated capacities.
+
+For the November transfer let $d_t$ be the amount by which the balance of 1395 falls short of $50{,}000{,}000{,}000$ cents on date $t$. From 10 to 22 November this gap increases weakly to $C_3$. Move $\min(z_3,d_t)$ cents from 2013 to 1395 at each close in that interval. The shortfall at 1395 is now $(d_t-z_3)_+$. The deduction at 2013 is nondecreasing and comes from the advance due to leave on 23 November. Its other advance is forced to remain at face by the totals on the two sides. Neither path changes on a closed date. The loan checks in \textit{verify\_ties.py} include the two boundaries of each interval.
+
+For $103\le h\le149$, the change in $\Delta_h$ in cent-days is
+\[
+ m_1z_1+m_2z_2+m_3z_3,
+ \quad
+ \begin{aligned}
+ m_1&=158-h,\\
+ m_2&=\min(74,181-h),\\
+ m_3&=\min(h-39,70,192-h).
+ \end{aligned}
+\]
+The transfers leave the comparisons at 221--285 and 378--412 unchanged. To verify these statements, take a reporting window that intersects a transfer. For the November transfer it must contain 22 November, since its end is in a reporting year. Of the affected closes in the window, that last one has the smallest balance for each of the two borrowers. For every transfer, the checker compares the interval of possible values at the affected close with bounds on the minimum over the other, unaffected closes. These bounds include both endpoints of every interpolation interval, hence also the rounded values. The affected close either always supplies the minimum or never lowers it. Counting the former windows with their period signs gives the displayed coefficients.
+
+Put $M_h=\sum_i m_i C_i$. For every listed triple $(h,b,c)$ the checker verifies the strict comparisons at $b,b+1,c,c+1$ with the previous allowances. Before rounding and before the transfers it checks
+\[
+ 10^7<-\Delta_h<M_h-10^7.
+\]
+Rounding changes the amount difference by less than $3428\cdot728<3\cdot10^6$ cent-days. The integral target $R_*=-\Delta_h$ after rounding is therefore more than $7\cdot10^6$ from either endpoint of $[0,M_h]$.
+
+We show that every such target is attainable. Begin with $z_i=\lfloor C_iR_*/M_h\rfloor$. Since $M_h\le7\cdot10^{11}$, each coordinate has more than 997 cents of room in both directions. The remaining integer shortfall $s$ satisfies $0\le s<\sum_i m_i\le222$. For each of the 47 horizons the coefficients contain a coprime pair $u,v$, both at most 74. Take $0\le l<v$ with $ul\equiv s\pmod v$. Increasing the two corresponding coordinates by $l$ and $(s-ul)/v$, respectively, supplies exactly the shortfall. The second adjustment has absolute value at most 222, so both coordinates remain feasible.
+
+The file \textit{ties.csv.gz} lists $32{,}419$ distinct triples and their initial parameters. Each now gives a tie at $h$ and the specified strict crossings at $b,c$. Theorem~\ref{th:shape} excludes another zero at the first transition. These profiles are distinct from all the strict ones.
+
+To see what can be disclosed in common, start from the daily primary balances in $A$. Hide a borrower-date cell only if its district-date pair has one of the original 473 assignments and its amount differs between $A$ and $B$. There are $1{,}225$ such cells, in seven districts on 353 dates. Both constructions keep all other borrower balances fixed before rounding. These fixed balances are already integral and hence survive rounding unchanged. Every transfer above takes place within the hidden cells. This proves the disclosure claim, and $33{,}609+32{,}419>2^{16}$ gives the bound on the message length.
+\end{proof}
+
+
+\Needspace{9\baselineskip}
+\begin{corollary}[Disclosure through the second reporting period]\label{cor:almostall}
+Disclosing every district's daily total, every zero balance and $52{,}824$ of the $53{,}882$ positive borrower-date balances through 28 December 2022 can leave at least $65{,}609$ joint sign profiles feasible on every calendar. All later balances can be disclosed. The $1{,}058$ hidden cells belong to 65 borrowers. The lower bound of 17 additional bits still holds.
+\end{corollary}
+\begin{proof}
+Restore $A$ in District 2 on 7 July--8 September 2022, in District 1 on 5--7 July and 29 December 2022, and in District 10 on 23--27 April 2021. All endpoints are included. This removes 73 district-date assignments and reveals 167 further balances. The three reserved transfers lie outside these assignments. The checker \textit{more\_disclosure.py} verifies both modified constructions from the loan records.
+
+The first parameter has zero effect on the later two comparisons. For each vector in the strict certificate, retain parameters 2 through 14 and allow the first to vary over all 129 values. For each candidate first crossing the checker verifies that both neighboring amount comparisons are nondecreasing in the first parameter. It finds the first value satisfying the initial strict bound and tests the following horizon at that value. For an exact tie the same search uses the two inequalities defining the interval of admissible targets before rounding. After removing duplicates, this gives $33{,}400$ strict profiles and $32{,}209$ with an exact tie.
+\end{proof}
+
+The disclosure fraction depends on the dates counted. It exceeds 98 percent through the second reporting period. Within the two reporting periods themselves, $26{,}537$ of $27{,}407$ positive balances are disclosed. Including the earlier and later dates in the full loan panel gives $110{,}840$ of $111{,}898$, or over 99 percent. These counts refer to the specified set of cells. Other choices of which balances to reveal may give different information.
+
+
+\Needspace{12\baselineskip}
+\subsection*{Two missing loan balances at a single close}
+
+Consider a more extensive disclosure. In addition to every district total, reveal every individual loan balance on every date except two balances on 30 June 2020. We can describe the entire remaining uncertainty for a specific choice of these two cells.
+
+\begin{theorem}[Two balances on 30 June 2020]\label{th:twocells}
+Take the second history in Theorem~\ref{th:joint}. Suppress the closing balances of advances \textup{2020Q2-142} and \textup{2020Q2-1674} on 30 June 2020. Keep all other loan balances and all daily district totals fixed. On every calendar exactly $3{,}466{,}904{,}001$ histories remain. Across them the signs of the amount changes vary at 224 through 255 closes and the signs of the share changes vary at 380 through 406 closes. There are exactly 61 distinct sign profiles, 60 with three strict crossings and one with a tie at 244 closes. The range of the fall in mean age has width between 1.9058 and 1.9059 days.
+\end{theorem}
+
+\begin{proof}
+Both borrowers are in District 2. The two balances are \$43,790,320 and \$270,000,000 in the given history. Write $x$ for the number of cents added to the first and subtracted from the second. The second advance was at face value the day before and had \$235,330,960 left the day after. The first had \$250 million the day before and was paid off the day after. Thus the exact restriction is
+\[
+ 0\le x\le 3{,}466{,}904{,}000,\qquad x\in\mathbb Z.
+\]
+Neither borrower draws on 30 June. That date and the next are both open on the event calendar. Each such transfer preserves every other observation.
+
+The second borrower has no balance during either reporting period. For the first borrower, every other close from 6 April 2020 to 22 June 2021 has at least \$78,459,360 outstanding. Both adjacent closes outside that interval have at most \$43,790,320. Thus the change in a window minimum is exactly $x$ if the window lies within the interval and contains 30 June. All other minima stay fixed.
+
+Measure dates relative to 30 June 2020. The possible starts are $-85,\ldots,0$, and the possible ends in the first reporting period are $184,\ldots,357$. Counting pairs of length $h$ gives
+\[
+ n_h=\max\{0,\min(h-184,86,444-h)\}.
+\]
+Let $a_h,b_h$ be the two persistent amounts in cent-days at $x=0$, with $p=a_1$ and $q=b_1$. The amounts at $x$ are $a_h+n_hx$ and $b_h$. The sign tests therefore reduce to
+\[
+ b_h-a_h-n_hx,\qquad p b_h-q(a_h+n_hx).
+\]
+The integer divisions in \textit{one\_day.py} give interior roots at exactly the two stated ranges. Only the amount comparison at $h=244$ has an integral root, at $x=1{,}851{,}617{,}130$. Sorting the resulting integer breakpoints yields 61 nonempty intervals in \textit{one\_day.csv}. Their endpoint signs agree within each interval and give different profiles across intervals. The extreme strict positions are $(149,223,379)$ and $(149,255,406)$. Finally $\sum_h n_h=86\cdot174$, so the width of the change in mean age is $3{,}466{,}904{,}000\cdot86\cdot174/p$ days.
+\end{proof}
+
+This example also gives exact disclosure lengths within the two-cell problem. Six bits suffice and are necessary to identify the sign profile. To recover the precise amount at even one horizon from 185 through 443 closes, or the precise change in mean age, one must distinguish all the integer values of $x$. The minimum fixed length is then 32 bits.
+
+
 \section{Persistent share of the increase in borrowing}
 
 Table~\ref{tab:p} reports the bounds before and after using H.4.1. The draw records alone force at least \$39.088 billion in dollar-days of 93-close funding in 2021. Weekly data lift that floor to \$102.038 billion in dollar-days. The difference comes from restricting how far the balance could have fallen on quiet days, including days without a new loan anywhere in the borrower's file.
@@ -696,7 +844,7 @@ The separate bounds on the 181-close \emph{amount} illustrate the limits of comp
 
 \subsection*{Replication from the loan records}
 
-The \href{https://github.com/GhoulRabbit/persistent-primary-credit/tree/v2.0}{replication package} gives a feasible schedule of 4,236 interim reductions. We found it by solving a linear feasibility problem with a small margin inside the rounding intervals, then checking every constraint in integer cents. This schedule has payments only on recorded activity dates. It produces the feasible column of Table~\ref{tab:p}.
+The \href{https://github.com/GhoulRabbit/persistent-primary-credit/tree/v2.1}{replication package} gives a feasible schedule of 4,236 interim reductions. We found it by solving a linear feasibility problem with a small margin inside the rounding intervals, then checking every constraint in integer cents. This schedule has payments only on recorded activity dates. It produces the feasible column of Table~\ref{tab:p}.
 
 The source builder records original row numbers and file hashes. As a separate check the program enumerates 10,319 repayment histories for three small loans over five closes. In each of the 829 disclosure classes the checker compares all projected paths with the enumerated borrower totals. It lifts every path and checks the one-cent property of Theorem~\ref{th:project}. Both paths in Theorem~\ref{th:ext} belong to the class and attain all coordinate extrema. We next describe the certificates for the comparisons involving all borrowers at once.
 

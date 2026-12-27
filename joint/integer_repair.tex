@@ -1,0 +1,47 @@
+\Needspace{10\baselineskip}
+\subsection*{Joint positions with an exact tie}
+
+The previous rounding argument preserves strict signs. At a proposed tie even a single cent can change the answer. To obtain exact equality we reserve three transfers with independent integer amounts, round the remaining paths and then use the transfers to remove the rounding error.
+
+\begin{theorem}[Joint sign profiles]\label{th:jointties}
+For the same district totals, there are at least $32{,}419$ further sign profiles in which the first amount transition has a tie and the other two transitions are strict. All $66{,}028$ profiles can occur on every calendar with the same additional disclosure of $110{,}673$ of the $111{,}898$ positive borrower-date balances and all zero balances. The remaining $1{,}225$ cells involve just 67 borrowers. A fixed-length binary disclosure identifying the full sign profile requires at least 17 additional bits.
+\end{theorem}
+
+\begin{proof}
+Start from the construction of Theorem~\ref{th:jointpositions}. Restore history $A$ for District 7 on 6 October 2022 and for District 2 on 14 December 2020 and 10--22 November 2020. The remaining 458 district-date assignments pass the same checks of feasibility and window minima. The integer balances at the restored closes and their immediate neighbors for the borrowers below are fixed under rounding, by the floor and ceiling restrictions in Corollary~\ref{cor:round}.
+
+Consider three independent transfers of $z_i$ cents, where $0\le z_i\le C_i$ and
+\[
+ (C_1,C_2,C_3)=(2{,}599{,}999{,}997,\ 99{,}999{,}998,\ 7{,}465{,}632{,}799).
+\]
+They alter only primary balances, preserving every district total.
+
+On 6 October, increase the balance of 1353 by $z_1$, reducing the balances of 686 and 1685 by the same total. Each can be reduced to one cent. On 14 December, transfer $z_2$ from 2162 to 2150. At each of these closes the affected borrowers have one loan apiece. The balances on adjacent dates give the stated capacities.
+
+For the November transfer let $d_t$ be the amount by which the balance of 1395 falls short of $50{,}000{,}000{,}000$ cents on date $t$. From 10 to 22 November this gap increases weakly to $C_3$. Move $\min(z_3,d_t)$ cents from 2013 to 1395 at each close in that interval. The shortfall at 1395 is now $(d_t-z_3)_+$. The deduction at 2013 is nondecreasing and comes from the advance due to leave on 23 November. Its other advance is forced to remain at face by the totals on the two sides. Neither path changes on a closed date. The loan checks in \textit{verify\_ties.py} include the two boundaries of each interval.
+
+For $103\le h\le149$, the change in $\Delta_h$ in cent-days is
+\[
+ m_1z_1+m_2z_2+m_3z_3,
+ \quad
+ \begin{aligned}
+ m_1&=158-h,\\
+ m_2&=\min(74,181-h),\\
+ m_3&=\min(h-39,70,192-h).
+ \end{aligned}
+\]
+The transfers leave the comparisons at 221--285 and 378--412 unchanged. To verify these statements, take a reporting window that intersects a transfer. For the November transfer it must contain 22 November, since its end is in a reporting year. Of the affected closes in the window, that last one has the smallest balance for each of the two borrowers. For every transfer, the checker compares the interval of possible values at the affected close with bounds on the minimum over the other, unaffected closes. These bounds include both endpoints of every interpolation interval, hence also the rounded values. The affected close either always supplies the minimum or never lowers it. Counting the former windows with their period signs gives the displayed coefficients.
+
+Put $M_h=\sum_i m_i C_i$. For every listed triple $(h,b,c)$ the checker verifies the strict comparisons at $b,b+1,c,c+1$ with the previous allowances. Before rounding and before the transfers it checks
+\[
+ 10^7<-\Delta_h<M_h-10^7.
+\]
+Rounding changes the amount difference by less than $3428\cdot728<3\cdot10^6$ cent-days. The integral target $R_*=-\Delta_h$ after rounding is therefore more than $7\cdot10^6$ from either endpoint of $[0,M_h]$.
+
+We show that every such target is attainable. Begin with $z_i=\lfloor C_iR_*/M_h\rfloor$. Since $M_h\le7\cdot10^{11}$, each coordinate has more than 997 cents of room in both directions. The remaining integer shortfall $s$ satisfies $0\le s<\sum_i m_i\le222$. For each of the 47 horizons the coefficients contain a coprime pair $u,v$, both at most 74. Take $0\le l<v$ with $ul\equiv s\pmod v$. Increasing the two corresponding coordinates by $l$ and $(s-ul)/v$, respectively, supplies exactly the shortfall. The second adjustment has absolute value at most 222, so both coordinates remain feasible.
+
+The file \textit{ties.csv.gz} lists $32{,}419$ distinct triples and their initial parameters. Each now gives a tie at $h$ and the specified strict crossings at $b,c$. Theorem~\ref{th:shape} excludes another zero at the first transition. These profiles are distinct from all the strict ones.
+
+To see what can be disclosed in common, start from the daily primary balances in $A$. Hide a borrower-date cell only if its district-date pair has one of the original 473 assignments and its amount differs between $A$ and $B$. There are $1{,}225$ such cells, in seven districts on 353 dates. Both constructions keep all other borrower balances fixed before rounding. These fixed balances are already integral and hence survive rounding unchanged. Every transfer above takes place within the hidden cells. This proves the disclosure claim, and $33{,}609+32{,}419>2^{16}$ gives the bound on the message length.
+\end{proof}
+

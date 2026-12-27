@@ -6,7 +6,7 @@ authors:
   - family-names: Nie
     given-names: Zirun
     affiliation: "Qiuzhen College, Tsinghua University"
-version: "2.0"
+version: "2.1"
 date-released: "2026-12-27"
 repository-code: "https://github.com/GhoulRabbit/persistent-primary-credit"
 url: "https://ghoulrabbit.github.io/persistent-primary-credit/"
@@ -19,5 +19,5 @@ preferred-citation:
   institution:
     name: "Qiuzhen College, Tsinghua University"
   year: 2026
-  version: "2.0"
-  url: "https://github.com/GhoulRabbit/persistent-primary-credit/tree/v2.0"
+  version: "2.1"
+  url: "https://github.com/GhoulRabbit/persistent-primary-credit/tree/v2.1"

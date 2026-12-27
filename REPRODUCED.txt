@@ -1,5 +1,37 @@
 Persistent funding at the Federal Reserve discount window
-Replication of version 2.0, 27 December 2026
+Replication of version 2.1, 27 December 2026
+
+Joint positions and missing balances
+-------------------------------------
+Fresh-copy checks for Section 7 are in joint/REPRODUCED.txt. Commands
+from this archive's root with Python 3.12.14 are
+
+    python -B -S -E joint/verify_joint.py .
+    python -B -S -E joint/verify_ties.py .
+    python -B -S -E joint/more_disclosure.py .
+    python -B -S -E joint/one_day.py .
+
+The new programs do not import the original replication modules. They
+read three extracts, the two matching source histories and the joint
+certificate files. The two-cell interval file was first generated from
+scratch, then checked byte for byte. The checks use integer arithmetic
+and the analytical rounding and crossing results proved in the paper.
+
+The checks reached 33,609 strict triples and 32,419 further profiles with
+a first amount tie. The smaller hidden set left 33,400 strict triples and
+32,209 further profiles, or 65,609 in total. Of 53,882 positive balances
+through the second reporting period, the construction hides 1,058 cells
+at 65 institutions. Later balances are all fixed.
+The two missing loan balances on 30 June 2020 admit exactly 61 profiles.
+
+A second implementation outside this package used independently grouped
+windows and a reverse search over the first parameter. It reproduced all
+four counts and the 5,355 points of the box. It also checked the transfer
+capacities and the 61 intervals, conditional on the paper's rounding and
+crossing results. The original price computations were separately checked
+by taking the support function of a centered box on the same matrices.
+All 1,054 price evaluations agreed. On another feasible history the
+corresponding branches passed 7,675,876 row tests.
 
 Offline run
 -----------
@@ -11,7 +43,7 @@ directory was separate. Equivalent commands from the archive root are
     python -B -S -E verify.py rebuilt --full
     python -B -S -E figures.py rebuilt
 
-The full run took about 852 seconds on the machine used. Exit code 0.
+The full run took about 988 seconds on the machine used. Exit code 0.
 The source files, five inputs and nine compressed certificates in the clean
 copy matched the release byte for byte. All 18 new CSV files matched the
 distributed results byte for byte. The figure check reads the TeX source.
@@ -27,6 +59,7 @@ decimals in the log are summaries.
 
 Separate checks
 ---------------
+The original data and fit checks were retained from version 2.0.
 The 23 Board workbooks and H.4.1 archive in the source cache matched all
 24 hashes in data/vintage.csv. Running extract.py with openpyxl 3.1.5
 on those inputs reproduced all four extracts byte for byte. A separate
@@ -43,14 +76,16 @@ the 42 opening and 28 closure conditions, reproducing the 50 map counts.
 This calendar cross-check takes the certified bounds as inputs. The
 offline run above checks the supporting inequalities.
 
-The page calculator was compared with the generated results through
-horizon 1,004 for every subset of effective dates, using Node.js 24.22.3.
+The two page calculators were tested with a local document model and
+Node.js 24.22.3 against the interval and calendar tables.
 Verified 2056192 duration/calendar combinations and all 50 maps.
+Verified all 61 slider positions, 183 input checks, the three presets and four invalid entries.
 
 A fresh XeLaTeX build with TeX Live 2024 matched the reference build in
-extracted text and grayscale renderings at 108 dpi on all 31 pages.
+extracted text and grayscale renderings at 108 dpi on all 38 pages.
 Times New Roman and TeX Gyre Termes Math are embedded. PDF timestamps
-may differ.
+may differ. The version 2.0 verification log is retained at
+https://github.com/GhoulRabbit/persistent-primary-credit/blob/v2.0/REPRODUCED.txt
 
 Standard output of the full offline check
 -----------------------------------------

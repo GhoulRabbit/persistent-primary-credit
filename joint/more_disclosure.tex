@@ -1,0 +1,12 @@
+\Needspace{9\baselineskip}
+\begin{corollary}[Disclosure through the second reporting period]\label{cor:almostall}
+Disclosing every district's daily total, every zero balance and $52{,}824$ of the $53{,}882$ positive borrower-date balances through 28 December 2022 can leave at least $65{,}609$ joint sign profiles feasible on every calendar. All later balances can be disclosed. The $1{,}058$ hidden cells belong to 65 borrowers. The lower bound of 17 additional bits still holds.
+\end{corollary}
+\begin{proof}
+Restore $A$ in District 2 on 7 July--8 September 2022, in District 1 on 5--7 July and 29 December 2022, and in District 10 on 23--27 April 2021. All endpoints are included. This removes 73 district-date assignments and reveals 167 further balances. The three reserved transfers lie outside these assignments. The checker \textit{more\_disclosure.py} verifies both modified constructions from the loan records.
+
+The first parameter has zero effect on the later two comparisons. For each vector in the strict certificate, retain parameters 2 through 14 and allow the first to vary over all 129 values. For each candidate first crossing the checker verifies that both neighboring amount comparisons are nondecreasing in the first parameter. It finds the first value satisfying the initial strict bound and tests the following horizon at that value. For an exact tie the same search uses the two inequalities defining the interval of admissible targets before rounding. After removing duplicates, this gives $33{,}400$ strict profiles and $32{,}209$ with an exact tie.
+\end{proof}
+
+The disclosure fraction depends on the dates counted. It exceeds 98 percent through the second reporting period. Within the two reporting periods themselves, $26{,}537$ of $27{,}407$ positive balances are disclosed. Including the earlier and later dates in the full loan panel gives $110{,}840$ of $111{,}898$, or over 99 percent. These counts refer to the specified set of cells. Other choices of which balances to reveal may give different information.
+

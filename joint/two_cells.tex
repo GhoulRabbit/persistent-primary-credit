@@ -1,0 +1,31 @@
+\Needspace{12\baselineskip}
+\subsection*{Two missing loan balances at a single close}
+
+Consider a more extensive disclosure. In addition to every district total, reveal every individual loan balance on every date except two balances on 30 June 2020. We can describe the entire remaining uncertainty for a specific choice of these two cells.
+
+\begin{theorem}[Two balances on 30 June 2020]\label{th:twocells}
+Take the second history in Theorem~\ref{th:joint}. Suppress the closing balances of advances \textup{2020Q2-142} and \textup{2020Q2-1674} on 30 June 2020. Keep all other loan balances and all daily district totals fixed. On every calendar exactly $3{,}466{,}904{,}001$ histories remain. Across them the signs of the amount changes vary at 224 through 255 closes and the signs of the share changes vary at 380 through 406 closes. There are exactly 61 distinct sign profiles, 60 with three strict crossings and one with a tie at 244 closes. The range of the fall in mean age has width between 1.9058 and 1.9059 days.
+\end{theorem}
+
+\begin{proof}
+Both borrowers are in District 2. The two balances are \$43,790,320 and \$270,000,000 in the given history. Write $x$ for the number of cents added to the first and subtracted from the second. The second advance was at face value the day before and had \$235,330,960 left the day after. The first had \$250 million the day before and was paid off the day after. Thus the exact restriction is
+\[
+ 0\le x\le 3{,}466{,}904{,}000,\qquad x\in\mathbb Z.
+\]
+Neither borrower draws on 30 June. That date and the next are both open on the event calendar. Each such transfer preserves every other observation.
+
+The second borrower has no balance during either reporting period. For the first borrower, every other close from 6 April 2020 to 22 June 2021 has at least \$78,459,360 outstanding. Both adjacent closes outside that interval have at most \$43,790,320. Thus the change in a window minimum is exactly $x$ if the window lies within the interval and contains 30 June. All other minima stay fixed.
+
+Measure dates relative to 30 June 2020. The possible starts are $-85,\ldots,0$, and the possible ends in the first reporting period are $184,\ldots,357$. Counting pairs of length $h$ gives
+\[
+ n_h=\max\{0,\min(h-184,86,444-h)\}.
+\]
+Let $a_h,b_h$ be the two persistent amounts in cent-days at $x=0$, with $p=a_1$ and $q=b_1$. The amounts at $x$ are $a_h+n_hx$ and $b_h$. The sign tests therefore reduce to
+\[
+ b_h-a_h-n_hx,\qquad p b_h-q(a_h+n_hx).
+\]
+The integer divisions in \textit{one\_day.py} give interior roots at exactly the two stated ranges. Only the amount comparison at $h=244$ has an integral root, at $x=1{,}851{,}617{,}130$. Sorting the resulting integer breakpoints yields 61 nonempty intervals in \textit{one\_day.csv}. Their endpoint signs agree within each interval and give different profiles across intervals. The extreme strict positions are $(149,223,379)$ and $(149,255,406)$. Finally $\sum_h n_h=86\cdot174$, so the width of the change in mean age is $3{,}466{,}904{,}000\cdot86\cdot174/p$ days.
+\end{proof}
+
+This example also gives exact disclosure lengths within the two-cell problem. Six bits suffice and are necessary to identify the sign profile. To recover the precise amount at even one horizon from 185 through 443 closes, or the precise change in mean age, one must distinguish all the integer values of $x$. The minimum fixed length is then 32 bits.
+

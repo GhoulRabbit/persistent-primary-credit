@@ -1,0 +1,52 @@
+\Needspace{12\baselineskip}
+\subsection*{Joint positions of the three crossings}
+
+The two histories in Theorem~\ref{th:joint} show that many signs can change together. The ranges in that theorem leave open how far one crossing can move while the other two stay fixed. For example, we can move the first amount crossing from 121 to 141 while the second remains at 250 and the share crossing remains at 390. We call the sequence of pairs $(\operatorname{sgn}\Delta_h,\operatorname{sgn}G_h)$ over all positive integers $h$ the sign profile of a ledger. When the three transitions are strict, their positions determine this profile.
+
+\begin{theorem}[Joint crossing positions]\label{th:jointpositions}
+Keep the daily district totals of Theorem~\ref{th:joint}. On every calendar at least $33{,}609$ distinct triples of strict crossing positions are feasible with those same totals. They include every integer point of
+\[
+ [121,141]\ \times\ [236,252]\ \times\ [379,393].
+\]
+\end{theorem}
+
+\begin{proof}
+Let $A$ and $B$ be the two loan histories in Theorem~\ref{th:joint}. We construct real paths on the event calendar and then round them to cents. The construction uses fourteen parameters $k_1,\ldots,k_{14}$ in $\{0,\ldots,128\}$. Set $k_0=0$. A table assigns an index $j$ to each of 473 district-date pairs and zero to all remaining pairs. For each loan in that district at that close use the balance
+\[
+ \frac{(128-k_j)A+k_jB}{128},
+\]
+where $A$ and $B$ here denote the two balances on the same row.
+
+The coefficient is common to all primary loans in the district at the close, so its daily total is fixed. Mixed spells and spells with late payments are identical in the two histories. Thus the construction preserves balances reported at each draw, including those that combine several credit programs. A loan cannot increase between consecutive closes with a common index. Where the indices differ, we check that the smaller possible earlier balance is at least the larger possible later balance. On a date closed to interim repayment we also check equality. All draws and exits retain their prescribed values.
+
+The following reduction allows us to check the crossing positions without reconstructing every path separately. Consider one borrower and one window. At each close its balance is affine in one parameter. Take $U$ to be the smallest of the upper endpoints of these affine functions, where a fixed value has coincident endpoints. The window minimum always lies below or at $U$. We can therefore take the minimum of $U$ and just those functions whose lower endpoints are strictly below $U$.
+
+We apply this test to windows ending in either reporting period for
+\[
+ h\in[101,150]\ \cup\ [221,285]\ \cup\ [378,412].
+\]
+For each of the $151{,}015$ windows with a variable minimum, the retained functions all have \emph{one common index}. The same index need not work for different windows. After collecting identical expressions by period and horizon, there are $6{,}176$ distinct terms. We evaluate each at all 129 possible parameter values. The resulting sums give $128P_{rh}$ for period $r$ by adding a constant and at most fourteen table entries.
+
+\Needspace{12\baselineskip}
+Let $p=T_1$, $q=T_2$ in cent-days, common to the whole construction. Write
+\[
+ R=128\cdot3428\cdot364,
+ \qquad F_h=128P_{1h},\qquad H_h=128P_{2h}.
+\]
+For every listed triple $(a,b,c)$ and its parameter vector the checker verifies the following bounds. In each row the score at the given position exceeds the allowance, and at the next position it is below the negative of the allowance.
+\[
+\begin{array}{ccc}
+ \text{Position}&\text{Score at }h&\text{Allowance}\\
+ a&H_h-F_h&2R\\
+ b&F_h-H_h&2R\\
+ c&qF_h-pH_h&(p+q)R
+\end{array}
+\]
+
+The district totals are integral in cents. After subtracting the fixed spells we apply Corollary~\ref{cor:round} to the primary-only paths with these totals. Each borrower balance changes by less than a cent. The minimum on any window changes by at most the largest change on that window, so $R$ bounds the change of either scaled annual sum. The denominators stay fixed. All six comparisons therefore preserve their signs. Theorems~\ref{th:shape} and~\ref{th:age} locate the three strict crossings at the claimed positions.
+
+The files \textit{dates.csv} and \textit{positions.csv.gz} in the joint supplement give the indices and parameter vectors. The script \textit{verify\_joint.py} reads the two source histories and checks the inequalities. The certificate contains $33{,}609$ distinct triples, including the $21\cdot17\cdot15=5{,}355$ points of the displayed box. Each resulting history remains feasible on any larger calendar.
+\end{proof}
+
+Suppose a supplementary disclosure must identify all three positions whenever the crossings are strict. Even if the reader already knows every daily district total, any fixed-length binary message sufficient for this task requires at least 16 bits, since $2^{15}<33{,}609$. On the event calendar, 19 bits suffice by indexing the $64\cdot117\cdot61$ triples in the product of the three marginal ranges. This counts possible messages without assigning probabilities to the histories.
+

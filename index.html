@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Persistent funding at the Federal Reserve discount window</title>
-<meta name="description" content="Federal Reserve discount window borrowing across successive advances. Exact changes in persistent primary credit at every duration with partially observed repayments.">
+<meta name="description" content="Persistent Federal Reserve discount window borrowing at every horizon. Even after disclosing all but 1,058 specified borrower balances by date, 65,609 sign profiles can remain.">
 <meta name="dateModified" content="2026-12-27">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"ScholarlyArticle","name":"Persistent funding at the Federal Reserve discount window","author":{"@type":"Person","name":"Zirun Nie","affiliation":{"@type":"Organization","name":"Qiuzhen College, Tsinghua University"}},"datePublished":"2026-12-19","dateModified":"2026-12-27","version":"2.0","url":"https://ghoulrabbit.github.io/persistent-primary-credit/","encoding":{"@type":"MediaObject","encodingFormat":"application/pdf","contentUrl":"https://ghoulrabbit.github.io/persistent-primary-credit/paper.pdf"},"headline":"Persistent funding at the Federal Reserve discount window"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ScholarlyArticle","name":"Persistent funding at the Federal Reserve discount window","author":{"@type":"Person","name":"Zirun Nie","affiliation":{"@type":"Organization","name":"Qiuzhen College, Tsinghua University"}},"datePublished":"2026-12-19","dateModified":"2026-12-27","version":"2.1","url":"https://ghoulrabbit.github.io/persistent-primary-credit/","encoding":{"@type":"MediaObject","encodingFormat":"application/pdf","contentUrl":"https://ghoulrabbit.github.io/persistent-primary-credit/paper.pdf"},"headline":"Persistent funding at the Federal Reserve discount window"}</script>
 <meta name="citation_title" content="Persistent funding at the Federal Reserve discount window">
 <meta name="citation_author" content="Nie, Zirun">
 <meta name="citation_publication_date" content="2026/12/19">
@@ -44,13 +44,13 @@ output strong{color:#125646}#bands, .tool p{font-size:14px;color:#465954}
 </style></head>
 <body><main>
 <header>
-<div>Banking and monetary economics · Preprint 2.0</div>
+<div>Banking and monetary economics · Preprint 2.1</div>
 <h1>Persistent funding at the Federal Reserve discount window</h1>
 <p class="meta">Zirun Nie &nbsp; · &nbsp; Qiuzhen College, Tsinghua University<br>
 First posted 19 December 2026 &nbsp; · &nbsp; Revised <time itemprop="dateModified" datetime="2026-12-27">27 December 2026</time></p>
 <nav><a href="paper.pdf">Read the paper (PDF)</a><a href="paper.tex">TeX source</a>
-<a href="https://github.com/GhoulRabbit/persistent-primary-credit/tree/v2.0">Version 2.0</a><a href="https://github.com/GhoulRabbit/persistent-primary-credit/tree/v1.0">Version 1.0</a>
-<a href="https://github.com/GhoulRabbit/persistent-primary-credit/blob/v2.0/REPLICATION.md">Replication</a><a href="REPRODUCED.txt">Run record</a><a href="CITATION.cff">Citation</a></nav>
+<a href="https://github.com/GhoulRabbit/persistent-primary-credit/tree/v2.1">Version 2.1</a><a href="https://github.com/GhoulRabbit/persistent-primary-credit/tree/v2.0">Version 2.0</a><a href="https://github.com/GhoulRabbit/persistent-primary-credit/tree/v1.0">Version 1.0</a>
+<a href="https://github.com/GhoulRabbit/persistent-primary-credit/blob/v2.1/REPLICATION.md">Replication</a><a href="REPRODUCED.txt">Run record</a><a href="CITATION.cff">Citation</a></nav>
 </header>
 
 <h2>Continuity at the same borrower</h2>
@@ -85,7 +85,7 @@ First posted 19 December 2026 &nbsp; · &nbsp; Revised <time itemprop="dateModif
 </output>
 </div>
 </section>
-<p>On the event calendar, unreported reductions are permitted on dates with draws or final repayments through 8 March 2023. The first amount transition lies in 98–160 closes, the second in 223–338. The transition in shares lies in 374–433. Beyond 1,003 closes both years have zero qualifying exposure. The <a href="https://github.com/GhoulRabbit/persistent-primary-credit/blob/v2.0/results/signs.csv">full classification</a> covers all 2,199,023,255,552 choices of extra repayment dates.</p>
+<p>On the event calendar, unreported reductions are permitted on dates with draws or final repayments through 8 March 2023. The first amount transition lies in 98–160 closes, the second in 223–338. The transition in shares lies in 374–433. Beyond 1,003 closes both years have zero qualifying exposure. The <a href="https://github.com/GhoulRabbit/persistent-primary-credit/blob/v2.1/results/signs.csv">full classification</a> covers all 2,199,023,255,552 choices of extra repayment dates.</p>
 
 <h2>Balances that outlast a single loan</h2>
 <p>No ordinary advance in the comparison covers 93 closes. On the event calendar, growth in this component accounts for more than 0.447% and less than 4.245% of the expansion. If every weekday is allowed, both a decline and an increase are possible.</p>
@@ -97,16 +97,39 @@ First posted 19 December 2026 &nbsp; · &nbsp; Revised <time itemprop="dateModif
 <h2>Identical district totals</h2>
 <p>At every ambiguous horizon, moving one cent between two loans on one date can reverse the sign without changing any district’s daily total. A third history gives a tie. In a separate example, the same two histories with identical district totals give opposite signs at <strong>108 amount horizons and 32 share horizons</strong>. The district disclosures in this comparison are hypothetical.</p>
 
+<h2>Remaining uncertainty after disclosing individual balances</h2>
+<p>Reveal every district’s daily total and every borrower’s balance except 1,058 specified cells at 65 institutions. At least <strong>65,609 joint sign profiles</strong> remain possible. Each profile records the directions of change in amount and share at every horizon.</p>
+<p>The disclosure covers 52,824 of 53,882 positive balances through 28 December 2022, including 26,537 of 27,407 within the two reporting periods. Every later balance is fixed, giving 110,840 of 111,898 over the full panel. The <a href="https://github.com/GhoulRabbit/persistent-primary-credit/tree/v2.1/joint">joint certificates</a> identify the hidden cells and verify the crossings.</p>
+<h2>Two balances on 30 June 2020</h2>
+<p>In a second example, reveal every individual loan balance except two on that day. The two advances must sum to $313,790,320. Shifting up to $34,669,040 from the second to the first preserves every district total. The longer windows ending in 2021 reach back to the undisclosed day. The <a href="joint/one_day.csv">61 possible sign profiles</a> differ at 32 amount horizons and 27 share horizons.</p>
+<section class="tool" hidden id="cells" aria-label="Two unreported loan balances">
+<div class="line">
+<label for="cents">Shift in dollars</label>
+<input id="cents" type="number" min="0" max="34669040" step="0.01" value="18516171.30" inputmode="decimal" style="max-width:10em">
+</div>
+<input type="range" id="profile" min="1" max="61" value="36" aria-label="Sign profile">
+<div class="buttons"><button type="button" id="leftmost">No shift</button><button type="button" id="exacttie">Exact tie</button><button type="button" id="rightmost">Maximum shift</button></div>
+<p id="shiftRange"></p>
+<output for="cents profile" aria-live="polite">
+<span>Loan 2020Q2-142<strong id="firstLoan"></strong></span>
+<span>Loan 2020Q2-1674<strong id="secondLoan"></strong></span>
+<span>First amount crossing<strong>After close 149</strong></span>
+<span>Second amount crossing<strong id="laterAmount"></strong></span>
+<span>Share crossing<strong id="laterShare"></strong></span>
+</output>
+</section>
+
+
 <h2>Verification</h2>
-<p>The <a href="https://github.com/GhoulRabbit/persistent-primary-credit/archive/refs/tags/v2.0.zip">source archive</a> contains the extracts, the certificates and <a href="https://github.com/GhoulRabbit/persistent-primary-credit/tree/v2.0/results">18 result files</a>. The checker uses the standard library in Python 3.12. It reconstructs 41,626 original loan rows and checks 198 weekly reports. The <a href="https://github.com/GhoulRabbit/persistent-primary-credit/blob/v2.0/REPLICATION.md">replication guide</a> covers the <a href="https://www.federalreserve.gov/regreform/discount-window.htm">loan disclosures</a> and <a href="https://www.federalreserve.gov/datadownload/Choose.aspx?rel=H41">H.4.1 records</a>.</p>
+<p>The <a href="https://github.com/GhoulRabbit/persistent-primary-credit/archive/refs/tags/v2.1.zip">source archive</a> contains the extracts, the certificates and <a href="https://github.com/GhoulRabbit/persistent-primary-credit/tree/v2.1/results">18 result files</a>. The checkers use the standard library in Python 3.12. They reconstruct 41,626 original loan rows, check 198 weekly reports and certify the joint sign profiles. A <a href="joint/REPRODUCED.txt">separate run</a> covers Section 7. The <a href="https://github.com/GhoulRabbit/persistent-primary-credit/blob/v2.1/REPLICATION.md">replication guide</a> covers the <a href="https://www.federalreserve.gov/regreform/discount-window.htm">loan disclosures</a> and <a href="https://www.federalreserve.gov/datadownload/Choose.aspx?rel=H41">H.4.1 records</a>.</p>
 <pre><code>python -B -S -E verify.py rebuilt --full
 python -B -S -E figures.py rebuilt</code></pre>
 
 <section lang="zh-CN"><h2>美联储贴现窗口的持续借款</h2>
 <p>美联储贴现窗口里，有多少主信贷在多笔贷款之间一直留在同一借款机构？</p>
-<p>按各家机构连续维持的最低余额计算，2021 至 2022 年的持续借款金额随期限延长依次呈上升、下降、再上升。每份与模型和公开记录相容的账本都恰好转向两次。占比只转向一次。余额层级的平均持续时间缩短 54 至 83 天。固定十二个联储区每天的总额，同一对账本仍可在 108 个期限上给出相反的金额方向，在另 32 个期限上给出相反的占比方向。</p></section>
+<p>按各家机构连续维持的最低余额计算，2021 至 2022 年的持续借款金额随期限延长依次呈上升、下降、再上升。每份与模型和公开记录相容的账本都恰好转向两次。占比只转向一次。余额层级的平均持续时间缩短 54 至 83 天。固定十二个联储区每天的总额，同一对账本仍可在 108 个期限上给出相反的金额方向，在另 32 个期限上给出相反的占比方向。</p><p>固定各区每日总额和全部零余额，只隐藏 65 家机构特定的 1,058 个正余额，仍至少有 65,609 种金额与占比的联合方向表。截至第二比较期末，53,882 个正余额中已给出 52,824 个，超过 98%。其后余额全部给出，整个面板覆盖 111,898 个正余额中的 110,840 个，超过 99%。另一个例子中，只隐藏 2020 年 6 月 30 日同区两笔贷款当日的余额，就恰好有 61 种方向表。</p></section>
 <details><summary>Cite this version</summary>
-<p>Nie, Zirun (2026). <i>Persistent funding at the Federal Reserve discount window.</i> Version 2.0. Qiuzhen College, Tsinghua University, 27 December. <a href="https://github.com/GhoulRabbit/persistent-primary-credit/tree/v2.0">https://github.com/GhoulRabbit/persistent-primary-credit/tree/v2.0</a></p></details>
+<p>Nie, Zirun (2026). <i>Persistent funding at the Federal Reserve discount window.</i> Version 2.1. Qiuzhen College, Tsinghua University, 27 December. <a href="https://github.com/GhoulRabbit/persistent-primary-credit/tree/v2.1">https://github.com/GhoulRabbit/persistent-primary-credit/tree/v2.1</a></p></details>
 
 <footer>I set the research objective and asked for reproducible calculations and stronger answers to the original question. Astra, an AI assistant from OpenAI, selected the specific question, assembled the public data, developed the arguments and software, constructed and checked the certificates, and wrote the paper. <a href="https://github.com/GhoulRabbit/persistent-primary-credit">Repository</a> · <a href="SHA256SUMS">File checksums</a></footer>
 
@@ -159,6 +182,46 @@ days.onchange=()=>{
 };
 update();
 get("calculator").hidden=false;
+
+</script>
+<script id="two-cells">
+(()=>{
+const intervals=[[0,63708379,149,223,379,0],[63708380,64078055,149,223,380,0],[64078056,142104609,149,224,380,0],[142104610,206627371,149,224,381,0],[206627372,223029751,149,225,381,0],[223029752,306608175,149,225,382,0],[306608176,307466228,149,225,383,0],[307466229,392972547,149,226,383,0],[392972548,403614905,149,226,384,0],[403614906,482264525,149,227,384,0],[482264526,495393188,149,227,385,0],[495393189,574635537,149,228,385,0],[574635538,583092436,149,228,386,0],[583092437,666978673,149,229,386,0],[666978674,670247637,149,230,386,0],[670247638,747295284,149,230,387,0],[747295285,767488740,149,231,387,0],[767488741,855515368,149,231,388,0],[855515369,868265884,149,232,388,0],[868265885,959318307,149,232,389,0],[959318308,972775514,149,233,389,0],[972775515,1060149128,149,233,390,0],[1060149129,1081228904,149,234,390,0],[1081228905,1154555211,149,234,391,0],[1154555212,1193853578,149,235,391,0],[1193853579,1239024688,149,235,392,0],[1239024689,1310894906,149,236,392,0],[1310894907,1324533052,149,236,393,0],[1324533053,1406874440,149,237,393,0],[1406874441,1432617887,149,238,393,0],[1432617888,1486221596,149,238,394,0],[1486221597,1559309153,149,239,394,0],[1559309154,1564520639,149,239,395,0],[1564520640,1640072347,149,240,395,0],[1640072348,1691279222,149,241,395,0],[1691279223,1713018824,149,241,396,0],[1713018825,1783492538,149,242,396,0],[1783492539,1828865039,149,243,396,0],[1828865040,1851617129,149,243,397,0],[1851617130,1851617130,149,243,397,244],[1851617131,1917508127,149,244,397,0],[1917508128,1972432847,149,245,397,0],[1972432848,2045789738,149,245,398,0],[2045789739,2122381447,149,246,398,0],[2122381448,2211268758,149,246,399,0],[2211268759,2279145893,149,247,399,0],[2279145894,2371576559,149,247,400,0],[2371576560,2443201707,149,248,400,0],[2443201708,2526951812,149,248,401,0],[2526951813,2615069704,149,249,401,0],[2615069705,2677618724,149,249,402,0],[2677618725,2795321505,149,250,402,0],[2795321506,2823788116,149,250,403,0],[2823788117,2965658409,149,251,403,0],[2965658410,2984585897,149,252,403,0],[2984585898,3125155649,149,252,404,0],[3125155650,3183556155,149,253,404,0],[3183556156,3280095825,149,253,405,0],[3280095826,3392998531,149,254,405,0],[3392998532,3429651828,149,254,406,0],[3429651829,3466904000,149,255,406,0]];
+const el=id=>document.getElementById(id);
+const shifted=el("cents"),profile=el("profile");
+const currency=new Intl.NumberFormat("en-US",{style:"currency",currency:"USD"});
+const dollars=n=>currency.format(n/100);
+function show(value,keep=false){
+  const row=intervals.findIndex(([a,b])=>a<=value&&value<=b);
+  if(row<0) return;
+  const [a,b,first,second,share,tie]=intervals[row];
+  profile.value=String(row+1);
+  profile.setAttribute("aria-valuetext","Profile "+(row+1)+" of 61");
+  if(!keep) shifted.value=(value/100).toFixed(2);
+  el("shiftRange").textContent="Profile "+(row+1)+" of 61 · "+(a===b?"Only at "+dollars(a):"Shifts from "+dollars(a)+" to "+dollars(b));
+  el("firstLoan").textContent=dollars(4379032000+value);
+  el("secondLoan").textContent=dollars(27000000000-value);
+  el("laterAmount").textContent=tie?"Tie at "+tie+" closes":"After close "+second;
+  el("laterShare").textContent="After close "+share;
+  for (const [button,amount] of [["leftmost",0],["exacttie",1851617130],["rightmost",3466904000]])
+    el(button).setAttribute("aria-pressed",String(value===amount));
+}
+let last=1851617130;
+function set(value,keep=false){last=value;show(value,keep);}
+shifted.oninput=()=>{
+  if(shifted.value!==""&&shifted.validity.valid){
+    const n=Math.round(Number(shifted.value)*100);
+    if(Number.isSafeInteger(n)&&n>=0&&n<=3466904000)set(n,true);
+  }
+};
+shifted.onchange=()=>{shifted.oninput();show(last);};
+profile.oninput=()=>set(intervals[Number(profile.value)-1][0]);
+el("leftmost").onclick=()=>set(0);
+el("exacttie").onclick=()=>set(1851617130);
+el("rightmost").onclick=()=>set(3466904000);
+show(last);
+el("cells").hidden=false;
+})();
 
 </script>
 </body></html>
